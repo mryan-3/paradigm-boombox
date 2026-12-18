@@ -1,9 +1,0 @@
-// Retro-print direction: newsprint cream, black ink, amber and crimson as the two spot inks.
-export listings = tokens {
-  newsprint: #f3f2e7,
-  ink: #0f0f0f,
-  olive: #5e604c,
-  amber: #f5bc22,
-  crimson: #eb003f,
-  paper-white: .white
-}

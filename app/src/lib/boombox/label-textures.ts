@@ -16,7 +16,6 @@ function canvasTexture(width: number, height: number) {
   return { canvas, texture, ctx: canvas.getContext("2d")! };
 }
 
-/** The tuning window: marks every 1 MHz, numbers every 4, pink dots for stations, the orange needle. */
 export function createDialTexture(bodyFont: string) {
   const { canvas, texture, ctx } = canvasTexture(1300, 100);
   const pad = 46;

@@ -4,10 +4,8 @@ import { outlineFragment, outlineVertex, surfaceFragment, surfaceVertex } from "
 
 export type DoodleKit = ReturnType<typeof createDoodleKit>;
 
-/**
- * Makes the hand-drawn materials. Every material shares one set of uniforms,
- * so changing the colour-in amount or the line wobble updates the whole boombox at once.
- */
+// Every material shares one set of uniforms, so changing the colour-in amount or the line
+// wobble updates the whole boombox at once.
 export function createDoodleKit() {
   const shared = {
     uColourIn: { value: 0 },
@@ -51,7 +49,6 @@ export function createDoodleKit() {
     return material;
   }
 
-  /** A mesh in the doodle style, with its ink outline attached as a child. */
   function part(geometry: BufferGeometry, tint: Color, options: { line?: number; map?: Texture; doubleSided?: boolean } = {}) {
     const mesh = new Mesh(geometry, surface(tint, options.map, options.doubleSided));
     const line = options.line ?? 0.03;

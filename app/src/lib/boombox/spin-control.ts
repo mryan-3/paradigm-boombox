@@ -3,11 +3,8 @@ import type { Object3D } from "three";
 const REST_TILT = 0.12;
 const MAX_TILT = 0.45;
 
-/**
- * Drag to spin. Sideways drags turn the boombox and keep coasting when you let go;
- * up and down tilts it a little and springs back. The canvas keeps `touch-action: pan-y`,
- * so a vertical swipe on a phone still scrolls the page.
- */
+// Sideways drags turn the boombox and keep coasting when you let go; up and down tilts it a
+// little and springs back. `touch-action: pan-y` lets a vertical swipe still scroll the page.
 export function attachSpinControl(element: HTMLElement, target: Object3D, restYaw: number) {
   let dragging = false;
   let lastX = 0;
@@ -46,7 +43,6 @@ export function attachSpinControl(element: HTMLElement, target: Object3D, restYa
   element.addEventListener("pointerup", up);
   element.addEventListener("pointercancel", up);
 
-  /** Call once a frame: coasting, then a slow drift back to the resting angle. */
   function update(delta: number) {
     if (!dragging) {
       target.rotation.y += yawSpeed;

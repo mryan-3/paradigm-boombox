@@ -17,7 +17,6 @@ function cssFont(variable: string, fallback: string) {
   return value || fallback;
 }
 
-/** Mounts the boombox into `container` and returns the handles the page uses to drive it. */
 export function createBoomboxScene(container: HTMLElement) {
   const fonts = { display: cssFont("--font-bagel", "sans-serif"), body: cssFont("--font-bricolage", "sans-serif") };
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -94,7 +93,6 @@ export function createBoomboxScene(container: HTMLElement) {
   tick();
 
   return {
-    /** `instant` skips the marker fill, for first paint or when nothing should animate. */
     setColourIn(amount: number, instant = false) {
       state.colourTarget = Math.min(1, Math.max(0, amount));
       if (instant) kit.shared.uColourIn.value = state.colourTarget;

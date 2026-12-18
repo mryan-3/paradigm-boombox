@@ -68,5 +68,5 @@ export function buildCase(kit: DoodleKit) {
   addScrews(kit, group, [[-2.38, -0.98], [2.38, -0.98]], FRONT_Z + 0.005);
   group.add(buildBackDoor(kit));
 
-  return { group, tuningKnob, volumeKnob, volumeSlider, light };
+  return { group, tuningKnob, light };
 }
