@@ -1,7 +1,9 @@
-import { Clock, Mesh, PerspectiveCamera, Scene, WebGLRenderer } from "three";
+import { Clock, Mesh, PerspectiveCamera, Scene, ShaderMaterial, WebGLRenderer } from "three";
 import { buildBoombox } from "./build-boombox";
 import { createDoodleKit } from "./doodle-kit";
 import type { DialState } from "./label-textures";
+import { palette } from "./palette";
+import { KEY_REST_Y } from "./parts/top-keys";
 import { attachSpinControl } from "./spin-control";
 
 export type BoomboxScene = ReturnType<typeof createBoomboxScene>;
@@ -50,8 +52,10 @@ export function createBoomboxScene(container: HTMLElement) {
     renderer.setSize(width, height);
     camera.aspect = width / height;
     const halfFov = Math.tan(((FOV / 2) * Math.PI) / 180);
-    camera.position.set(0, 0.25, Math.max(2.9 / halfFov, 3.7 / (halfFov * camera.aspect)));
-    camera.lookAt(0, 0.25, 0);
+    const distance = Math.max(3.1 / halfFov, 3.8 / (halfFov * camera.aspect));
+    // A little above the boombox, so the keys on top and the shadow underneath both show.
+    camera.position.set(0, 0.3 + distance * 0.22, distance);
+    camera.lookAt(0, 0.2, 0);
     camera.updateProjectionMatrix();
   }
   const observer = new ResizeObserver(resize);
@@ -72,6 +76,9 @@ export function createBoomboxScene(container: HTMLElement) {
       const beat = reducedMotion ? 0 : Math.max(0, Math.sin(time * 9.4)) * 0.08;
       boombox.cones.forEach((cone) => (cone.position.z = beat));
     }
+    const playKey = boombox.keys.play;
+    const keyTarget = KEY_REST_Y - (state.playing ? 0.07 : 0);
+    playKey.position.y += (keyTarget - playKey.position.y) * Math.min(1, delta * 18);
     boombox.antenna.rotation.z = -0.88 + (reducedMotion ? 0 : Math.sin(time * 1.3) * 0.03);
     spin.update(delta);
     renderer.render(scene, camera);
@@ -84,8 +91,15 @@ export function createBoomboxScene(container: HTMLElement) {
       state.colourTarget = Math.min(1, Math.max(0, amount));
       if (instant) kit.shared.uColourIn.value = state.colourTarget;
     },
-    setPlaying(playing: boolean) { state.playing = playing; },
-    setDial(next: DialState) { dial = next; boombox.drawDial(dial); },
+    setPlaying(playing: boolean) {
+      state.playing = playing;
+      (boombox.light.material as ShaderMaterial).uniforms.uTint.value = playing ? palette.tangerine : palette.ink;
+    },
+    setDial(next: DialState) {
+      dial = next;
+      boombox.drawDial(dial);
+      boombox.tuningKnob.rotation.y = -((dial.needle - 88) / 20) * Math.PI * 3;
+    },
     setGenre(next: string) { genre = next; boombox.drawDisc(genre); },
     dispose() {
       cancelAnimationFrame(frame);
@@ -93,6 +107,7 @@ export function createBoomboxScene(container: HTMLElement) {
       spin.detach();
       scene.traverse((object) => { if (object instanceof Mesh) object.geometry.dispose(); });
       boombox.textures.forEach((texture) => texture.dispose());
+      boombox.extraMaterials.forEach((material) => material.dispose());
       kit.dispose();
       renderer.dispose();
       renderer.domElement.remove();

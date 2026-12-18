@@ -56,15 +56,19 @@ export function createDiscTexture(displayFont: string) {
   function draw(genre: string) {
     ctx.clearRect(0, 0, 512, 512);
     ctx.fillStyle = hex.busYellow;
-    ctx.font = `110px ${displayFont}`;
+    ctx.font = `96px ${displayFont}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(genre, 256, 262, 400);
-    ctx.lineWidth = 6;
+    ctx.fillText(genre, 256, 150, 330);
+    ctx.font = `600 30px sans-serif`;
+    ctx.fillText("side A", 256, 372);
     ctx.strokeStyle = hex.paper;
-    ctx.beginPath();
-    ctx.arc(256, 256, 236, 0, Math.PI * 2);
-    ctx.stroke();
+    for (const [radius, width] of [[236, 6], [200, 2], [96, 3]]) {
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.arc(256, 256, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     texture.needsUpdate = true;
   }
 
