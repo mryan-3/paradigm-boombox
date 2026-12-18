@@ -15,6 +15,7 @@ export const hex = {
   paper: "#fffdf6",
   ink: "#111111",
   bubblegum: "#ff66c8",
+  cobalt: "#2340ff",
   mint: "#3ddc97",
   tangerine: "#ff5a1f",
   busYellow: "#ffd600",

@@ -2,11 +2,17 @@ import { Group, PlaneGeometry } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { createKeyTexture, type KeyGlyph } from "../detail-textures";
 import type { DoodleKit } from "../doodle-kit";
-import { palette } from "../palette";
+import { hex, palette } from "../palette";
 import { CASE } from "./case";
 
 const TOP = CASE.height / 2;
 const GLYPHS: KeyGlyph[] = ["rewind", "play", "forward", "stop"];
+const KEY_COLOURS = {
+  rewind: { body: palette.cobalt, glyph: hex.paper },
+  play: { body: palette.mint, glyph: hex.ink },
+  forward: { body: palette.tangerine, glyph: hex.ink },
+  stop: { body: palette.busYellow, glyph: hex.ink },
+} as const;
 const KEY = { width: 0.4, height: 0.16, depth: 0.46, gap: 0.06 };
 export const KEY_REST_Y = 0.17;
 
@@ -21,12 +27,12 @@ export function buildTopKeys(kit: DoodleKit) {
   group.add(deck);
 
   const keyGeometry = new RoundedBoxGeometry(KEY.width, KEY.height, KEY.depth, 3, 0.045);
-  const glyphGeometry = new PlaneGeometry(0.15, 0.15);
-  const textures = GLYPHS.map(createKeyTexture);
+  const glyphGeometry = new PlaneGeometry(0.24, 0.24);
+  const textures = GLYPHS.map((glyph) => createKeyTexture(glyph, KEY_COLOURS[glyph].glyph));
   const keys = GLYPHS.map((glyph, i) => {
-    const key = kit.part(keyGeometry, palette.paper, { line: 0.018 });
+    const key = kit.part(keyGeometry, KEY_COLOURS[glyph].body, { line: 0.018 });
     key.position.set((i - (GLYPHS.length - 1) / 2) * (KEY.width + KEY.gap), KEY_REST_Y, 0.04);
-    const face = kit.part(glyphGeometry, palette.paper, { line: 0, map: textures[i] });
+    const face = kit.part(glyphGeometry, KEY_COLOURS[glyph].body, { line: 0, map: textures[i] });
     face.position.z = KEY.depth / 2 + 0.003;
     key.add(face);
     group.add(key);

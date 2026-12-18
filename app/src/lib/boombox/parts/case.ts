@@ -1,4 +1,4 @@
-import { BoxGeometry, CylinderGeometry, Group } from "three";
+import { BoxGeometry, CylinderGeometry, Group, type Color } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import type { DoodleKit } from "../doodle-kit";
 import { palette } from "../palette";
@@ -10,8 +10,8 @@ export const FRONT_Z = CASE.depth / 2;
 const BACK_Z = -CASE.depth / 2;
 
 // A knurled knob with a white index line, turned around the axis that faces out of the front.
-function knob(kit: DoodleKit, x: number, y: number) {
-  const body = kit.part(new CylinderGeometry(0.1, 0.105, 0.12, 14), palette.paper, { line: 0.018 });
+function knob(kit: DoodleKit, x: number, y: number, colour: Color) {
+  const body = kit.part(new CylinderGeometry(0.1, 0.105, 0.12, 14), colour, { line: 0.018 });
   body.rotation.x = Math.PI / 2;
   body.position.set(x, y, FRONT_Z + 0.06);
   const index = kit.part(new BoxGeometry(0.022, 0.01, 0.075), palette.ink, { line: 0 });
@@ -51,8 +51,8 @@ export function buildCase(kit: DoodleKit) {
   divider.position.set(0, 0.76, FRONT_Z + 0.01);
   group.add(divider);
 
-  const tuningKnob = knob(kit, 1.86, 0.99);
-  const volumeKnob = knob(kit, 2.18, 0.99);
+  const tuningKnob = knob(kit, 1.86, 0.99, palette.tangerine);
+  const volumeKnob = knob(kit, 2.18, 0.99, palette.mint);
   group.add(tuningKnob, volumeKnob);
 
   const light = kit.part(new CylinderGeometry(0.05, 0.05, 0.04, 16), palette.ink, { line: 0.012 });
@@ -61,7 +61,7 @@ export function buildCase(kit: DoodleKit) {
 
   const sliderSlot = kit.part(new RoundedBoxGeometry(0.8, 0.08, 0.03, 2, 0.015), palette.ink, { line: 0 });
   sliderSlot.position.set(0.12, -0.92, FRONT_Z + 0.01);
-  const volumeSlider = kit.part(new RoundedBoxGeometry(0.12, 0.2, 0.1, 2, 0.03), palette.paper, { line: 0.016 });
+  const volumeSlider = kit.part(new RoundedBoxGeometry(0.12, 0.2, 0.1, 2, 0.03), palette.busYellow, { line: 0.016 });
   volumeSlider.position.set(0.3, -0.92, FRONT_Z + 0.06);
   group.add(light, sliderSlot, volumeSlider);
 

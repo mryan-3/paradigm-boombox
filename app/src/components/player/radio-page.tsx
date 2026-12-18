@@ -18,9 +18,9 @@ export function RadioPage() {
     <main className="mx-auto flex w-full max-w-360 flex-1 flex-col items-center gap-6 px-4 py-5 md:gap-5 md:px-10 md:py-6">
       <PageHeader soundOn={tuner.soundOn} onSoundOnChange={tuner.setSoundOn} />
 
-      <div className="grid w-full grid-cols-2 items-center gap-x-3 gap-y-6 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,19rem)] md:gap-x-6">
+      <div className="grid w-full grid-cols-2 items-center gap-x-3 gap-y-6 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,17rem)] md:gap-x-4">
         <div className="col-span-2 flex flex-col items-center gap-3 md:col-span-1 md:col-start-2 md:row-start-1">
-          <div className="relative w-full">
+          <div className="relative -mx-4 self-stretch md:mx-0">
             <BoomboxCanvas
               className="aspect-16/10 w-full md:aspect-16/9"
               colourIn={station ? 1 : 0}

@@ -52,10 +52,10 @@ export function createBoomboxScene(container: HTMLElement) {
     renderer.setSize(width, height);
     camera.aspect = width / height;
     const halfFov = Math.tan(((FOV / 2) * Math.PI) / 180);
-    const distance = Math.max(3.1 / halfFov, 3.8 / (halfFov * camera.aspect));
+    const distance = Math.max(2.3 / halfFov, 3.65 / (halfFov * camera.aspect));
     // A little above the boombox, so the keys on top and the shadow underneath both show.
-    camera.position.set(0, 0.3 + distance * 0.22, distance);
-    camera.lookAt(0, 0.2, 0);
+    camera.position.set(0.15, 0.5 + distance * 0.22, distance);
+    camera.lookAt(0.3, 0.45, 0);
     camera.updateProjectionMatrix();
   }
   const observer = new ResizeObserver(resize);

@@ -22,9 +22,9 @@ function triangle(ctx: CanvasRenderingContext2D, x: number, size: number) {
 }
 
 // The little ink symbol printed on top of each piano key.
-export function createKeyTexture(glyph: KeyGlyph) {
+export function createKeyTexture(glyph: KeyGlyph, colour: string = hex.ink) {
   const { texture, ctx } = canvas(128, 128);
-  ctx.fillStyle = hex.ink;
+  ctx.fillStyle = colour;
   ctx.translate(glyph === "rewind" ? 128 : 0, 0);
   ctx.scale(glyph === "rewind" ? -1 : 1, 1);
   if (glyph === "play") triangle(ctx, 48, 22);
