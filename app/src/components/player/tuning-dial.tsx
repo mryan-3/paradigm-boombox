@@ -28,7 +28,7 @@ export function TuningDial({ dial, needle, tuned, onTune, onSettle }: TuningDial
       className="w-full"
     >
       <SliderControl
-        className={`relative h-18 cursor-grab touch-none rounded-card border-3 border-ink px-5 shadow-card transition-colors duration-300 in-data-dragging:cursor-grabbing md:h-18 ${tuned ? "bg-mint" : "bg-paper"}`}
+        className={`relative h-14 cursor-grab touch-none rounded-card border-3 border-ink px-5 shadow-card transition-colors duration-300 in-data-dragging:cursor-grabbing md:h-18 ${tuned ? "bg-mint" : "bg-paper"}`}
       >
         <SliderTrack className="relative h-full">
           <div aria-hidden className="pointer-events-none absolute inset-0">

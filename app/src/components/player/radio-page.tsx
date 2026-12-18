@@ -23,14 +23,14 @@ export function RadioPage() {
   const song = useNowPlaying(station?.id ?? null, tuner.playing && radio.status === "playing");
 
   return (
-    <main ref={pageRef} className="mx-auto flex w-full max-w-360 flex-1 flex-col items-center gap-6 px-4 py-5 md:gap-5 md:px-10 md:py-6">
+    <main ref={pageRef} className="mx-auto flex h-dvh min-h-140 w-full max-w-360 flex-col items-center gap-3 px-4 py-3 md:h-auto md:min-h-0 md:flex-1 md:gap-5 md:px-10 md:py-6">
       <PageHeader soundOn={tuner.soundOn} onSoundOnChange={tuner.setSoundOn} />
 
-      <div className="grid w-full grid-cols-2 items-center gap-x-3 gap-y-6 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,17rem)] md:gap-x-4">
-        <div className="col-span-2 flex flex-col items-center gap-3 md:col-span-1 md:col-start-2 md:row-start-1">
-          <div className="relative -mx-4 self-stretch md:mx-0">
+      <div className="grid min-h-0 w-full flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)_auto] items-center gap-3 md:flex-none md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,17rem)] md:grid-rows-1 md:gap-x-4">
+        <div className="col-span-2 flex min-h-0 flex-col items-center gap-2 self-stretch md:col-span-1 md:col-start-2 md:row-start-1 md:gap-3 md:self-auto">
+          <div className="relative -mx-4 min-h-0 flex-1 self-stretch md:mx-0 md:flex-none">
             <BoomboxCanvas
-              className="aspect-16/10 w-full md:aspect-16/9"
+              className="h-full w-full md:aspect-16/9 md:h-auto"
               colourIn={signal.strength}
               playing={tuner.playing}
               pulse={radio.pulse}
@@ -41,9 +41,9 @@ export function RadioPage() {
               drag to spin it
             </p>
           </div>
-          <div className="flex w-full max-w-140 flex-col items-center gap-2">
+          <div className="flex w-full max-w-140 flex-col items-center gap-1 md:gap-2">
             <TuningDial dial={dial} needle={needle} tuned={station !== null} onTune={tuner.tune} onSettle={tuner.settle} />
-            <p className="text-sm">slide along the dial to tune</p>
+            <p className="text-xs md:text-sm">slide along the dial to tune</p>
           </div>
         </div>
         <NowPlayingCard station={station} song={song} status={radio.status} className="md:col-start-1 md:row-start-1" />

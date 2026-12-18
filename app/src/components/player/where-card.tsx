@@ -28,14 +28,14 @@ export function WhereCard({ station, dial, needle, className }: WhereCardProps) 
     <StickerCard tilt="right" label="Where it's playing from" className={className}>
       {station ? (
         <>
-          <SkyDoodle part={moment?.part ?? "night"} className={`h-8 w-11 md:h-10 md:w-14 ${moment ? "" : "invisible"}`} />
-          <p className="font-display text-xl leading-tight text-balance md:text-3xl">{station.city}</p>
-          <p className="min-h-5 text-sm md:min-h-6 md:text-base">{moment?.text}</p>
+          <SkyDoodle part={moment?.part ?? "night"} className={`h-6 w-8 md:h-10 md:w-14 ${moment ? "" : "invisible"}`} />
+          <p className="font-display text-lg leading-tight text-balance md:text-3xl">{station.city}</p>
+          <p className="min-h-4 text-xs md:min-h-6 md:text-base">{moment?.text}</p>
         </>
       ) : (
         <>
-          <p className="font-display text-xl leading-tight md:text-3xl">somewhere</p>
-          <p className="text-sm text-balance md:text-base">{between(dial, needle)}</p>
+          <p className="font-display text-lg leading-tight md:text-3xl">somewhere</p>
+          <p className="text-xs text-balance md:text-base">{between(dial, needle)}</p>
         </>
       )}
     </StickerCard>

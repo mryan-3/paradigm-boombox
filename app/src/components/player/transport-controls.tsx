@@ -20,7 +20,7 @@ export function TransportControls({ playing, onTogglePlaying, onStep }: Transpor
       </Button>
       <Button
         aria-label={playing ? "Pause" : "Play"}
-        className="grid size-16 place-items-center rounded-full bg-ink text-bus-yellow shadow-sticker transition-transform duration-150 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink md:size-14"
+        className="grid size-14 place-items-center rounded-full bg-ink text-bus-yellow shadow-sticker transition-transform duration-150 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
         onClick={onTogglePlaying}
       >
         {playing ? <PauseIcon className="size-6" /> : <PlayIcon className="ml-0.5 size-6" />}
