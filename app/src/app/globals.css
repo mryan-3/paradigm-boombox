@@ -1,3 +1,4 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 
 /* Colours from the Elyx design (tokens/sticker-colors.elyx). */
@@ -23,6 +24,7 @@
   --font-sans: var(--font-bricolage);
   --radius-card: 20px;
   --shadow-sticker: 3px 4px 0 var(--bubblegum);
+  --shadow-card: 4px 5px 0 var(--ink);
 }
 
 body {

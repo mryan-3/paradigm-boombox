@@ -1,0 +1,41 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { dialFor, snapNeedle, stationAt, stepStation, type DialStation } from "@/lib/radio/dial";
+import type { Genre } from "@/lib/radio/stations";
+
+function homeStation(dial: DialStation[]) {
+  return dial.find((s) => s.frequency && s.mhz > 89) ?? dial[0];
+}
+
+export function useTuner(startGenre: Genre = "blues") {
+  const [genre, setGenreState] = useState<Genre>(startGenre);
+  const [needle, setNeedle] = useState(() => homeStation(dialFor(startGenre)).mhz);
+  const [playing, setPlaying] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+  const dial = dialFor(genre);
+  const station = stationAt(dial, needle);
+
+  const dialState = useMemo(() => ({ stations: dial.map((s) => s.mhz), needle }), [dial, needle]);
+
+  return {
+    genre,
+    needle,
+    dial,
+    dialState,
+    station,
+    playing,
+    soundOn,
+    setSoundOn,
+    togglePlaying: () => setPlaying((p) => !p),
+    setGenre(next: Genre) {
+      setGenreState(next);
+      setNeedle(homeStation(dialFor(next)).mhz);
+    },
+    tune: setNeedle,
+    settle: (mhz: number) => setNeedle(snapNeedle(dial, mhz)),
+    step: (direction: 1 | -1) => setNeedle(stepStation(dial, needle, direction).mhz),
+  };
+}
+
+export type Tuner = ReturnType<typeof useTuner>;
