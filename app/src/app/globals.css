@@ -10,6 +10,9 @@
   --tangerine: #ff5a1f;
   --mint: #3ddc97;
   --paper: #fffdf6;
+  --sky: #a8dcff;
+  --butter: #fff1a6;
+  --night: #1d2a6e;
 }
 
 @theme inline {
@@ -20,11 +23,31 @@
   --color-tangerine: var(--tangerine);
   --color-mint: var(--mint);
   --color-paper: var(--paper);
+  --color-sky: var(--sky);
+  --color-butter: var(--butter);
+  --color-night: var(--night);
   --font-display: var(--font-bagel);
   --font-sans: var(--font-bricolage);
   --radius-card: 20px;
   --shadow-sticker: 3px 4px 0 var(--bubblegum);
   --shadow-card: 4px 5px 0 var(--ink);
+}
+
+@theme {
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+    50% {
+      opacity: 0.25;
+      scale: 0.6;
+    }
+  }
 }
 
 body {
