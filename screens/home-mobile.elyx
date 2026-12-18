@@ -1,0 +1,1151 @@
+use "resources/fonts/BagelFatOne-Regular.ttf"
+use "resources/fonts/BricolageGrotesque[opsz,wdth,wght].ttf"
+
+import "tokens/sticker-colors.elyx" as colorTokens
+import "resources/assets/doodles/boombox-tuner.svg" as boomboxLines
+import "resources/assets/doodles/night-sky.svg" as nightSky
+import "resources/assets/doodles/starburst.svg" as starburst
+import "resources/assets/icons/play.svg" as playIcon
+import "resources/assets/icons/previous.svg" as previousIcon
+import "resources/assets/icons/next.svg" as nextIcon
+import "resources/assets/icons/sound-on.svg" as soundIcon
+
+@variants(homeMobileBetweenStations)
+export homeMobileScreen = frame {
+  doc: "Phone, tuned in. The dial on the boombox is too small for a thumb, so a full-width dial sits right under it; the boombox window copies the needle.",
+  width: 390px,
+  height: 844px,
+  fill: colorTokens.stickers.bus-yellow,
+  overflow: .clip,
+  children: [
+    wordmark,
+    soundToggle,
+    headline,
+    burst,
+    boombox,
+    dial,
+    tuneHint,
+    nowPlayingCard,
+    whereCard,
+    controls,
+    stickerRow
+  ],
+
+  wordmark = text {
+    left: 20px,
+    top: 22px,
+    fill: colorTokens.stickers.ink,
+    contents: "paradigm boombox",
+    font-size: 17,
+    font-family: "Bagel Fat One"
+  }
+
+  soundToggle = frame {
+    doc: "Icon only on phones; tap to mute.",
+    top: 22px,
+    right: 20px,
+    width: 24px,
+    height: 24px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    children: soundGlyph,
+
+    soundGlyph = asset {
+      width: 20px,
+      height: 20px,
+      fill: colorTokens.stickers.ink,
+      contents: soundIcon
+    }
+  }
+
+  headline = text {
+    left: 0px,
+    top: 50px,
+    width: 390px,
+    fill: colorTokens.stickers.ink,
+    contents: "turn it up!",
+    font-size: 58,
+    font-family: "Bagel Fat One",
+    letter-spacing: -2%,
+    align: .center
+  }
+
+  burst = asset {
+    left: 346px,
+    top: 112px,
+    width: 30px,
+    height: 30px,
+    transform: [0.978, -0.208, 0, 0.208, 0.978, 0],
+    fill: colorTokens.stickers.bubblegum,
+    contents: starburst
+  }
+
+  boombox = frame {
+    doc: "Stand-in for the 3D boombox. On phones a one-finger drag scrolls the page, so spinning it takes two fingers.",
+    left: 21px,
+    top: 128px,
+    width: 348px,
+    height: 220px,
+    children: [
+      bodyColour,
+      leftSpeakerColour,
+      rightSpeakerColour,
+      boomboxDrawing,
+      tunerWindow,
+      slotSticker
+    ],
+
+    bodyColour = shape {
+      left: 21px,
+      top: 61px,
+      width: 306px,
+      height: 142px,
+      fill: colorTokens.stickers.bubblegum,
+      type: .rect,
+      corner-radius: 16px
+    }
+
+    leftSpeakerColour = shape {
+      left: 39px,
+      top: 96px,
+      width: 93px,
+      height: 93px,
+      fill: colorTokens.stickers.cobalt,
+      type: .ellipse
+    }
+
+    rightSpeakerColour = shape {
+      left: 216px,
+      top: 96px,
+      width: 93px,
+      height: 93px,
+      fill: colorTokens.stickers.cobalt,
+      type: .ellipse
+    }
+
+    boomboxDrawing = asset {
+      left: 0px,
+      top: 0px,
+      width: 348px,
+      height: 220px,
+      fill: colorTokens.stickers.ink,
+      contents: boomboxLines
+    }
+
+    tunerWindow = frame {
+      left: 41px,
+      top: 66px,
+      width: 226px,
+      height: 17px,
+      fill: colorTokens.stickers.mint,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 4px,
+      overflow: .clip,
+      children: [
+        windowTick88,
+        windowTick90,
+        windowTick92,
+        windowTick94,
+        windowTick96,
+        windowTick98,
+        windowTick100,
+        windowTick102,
+        windowTick104,
+        windowTick106,
+        windowTick108,
+        windowMarkWxpn,
+        windowMarkWwoz,
+        windowMarkWdcb,
+        windowMarkTrueBlues,
+        windowMarkAllBlues,
+        windowMarkTooMuch,
+        windowMarkKbrh,
+        windowNeedle
+      ],
+
+      windowTick88 = frame {
+        left: 6px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick90 = frame {
+        left: 27px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick92 = frame {
+        left: 49px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick94 = frame {
+        left: 70px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick96 = frame {
+        left: 92px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick98 = frame {
+        left: 113px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick100 = frame {
+        left: 134px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick102 = frame {
+        left: 156px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick104 = frame {
+        left: 177px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick106 = frame {
+        left: 199px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowTick108 = frame {
+        left: 220px,
+        top: 6px,
+        width: 1px,
+        height: 5px,
+        fill: colorTokens.stickers.ink
+      }
+
+      windowMarkWxpn = frame {
+        left: 9px,
+        top: 3px,
+        width: 4px,
+        height: 4px,
+        fill: colorTokens.stickers.bubblegum,
+        corner-radius: 2px
+      }
+
+      windowMarkWwoz = frame {
+        left: 33px,
+        top: 3px,
+        width: 4px,
+        height: 4px,
+        fill: colorTokens.stickers.bubblegum,
+        corner-radius: 2px
+      }
+
+      windowMarkWdcb = frame {
+        left: 35px,
+        top: 3px,
+        width: 4px,
+        height: 4px,
+        fill: colorTokens.stickers.bubblegum,
+        corner-radius: 2px
+      }
+
+      windowMarkTrueBlues = frame {
+        left: 74px,
+        top: 3px,
+        width: 4px,
+        height: 4px,
+        fill: colorTokens.stickers.bubblegum,
+        corner-radius: 2px
+      }
+
+      windowMarkAllBlues = frame {
+        left: 123px,
+        top: 3px,
+        width: 4px,
+        height: 4px,
+        fill: colorTokens.stickers.bubblegum,
+        corner-radius: 2px
+      }
+
+      windowMarkTooMuch = frame {
+        left: 151px,
+        top: 3px,
+        width: 4px,
+        height: 4px,
+        fill: colorTokens.stickers.bubblegum,
+        corner-radius: 2px
+      }
+
+      windowMarkKbrh = frame {
+        left: 189px,
+        top: 3px,
+        width: 4px,
+        height: 4px,
+        fill: colorTokens.stickers.bubblegum,
+        corner-radius: 2px
+      }
+
+      windowNeedle = frame {
+        left: 34px,
+        top: 0px,
+        width: 2px,
+        height: 17px,
+        fill: colorTokens.stickers.tangerine
+      }
+    }
+
+    slotSticker = frame {
+      left: 138px,
+      top: 102px,
+      width: 72px,
+      height: 72px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.ink,
+      border: {color: colorTokens.stickers.paper, width: 3px},
+      corner-radius: 36px,
+      children: slotStickerLabel,
+
+      slotStickerLabel = text {
+        fill: colorTokens.stickers.bus-yellow,
+        contents: "blues",
+        font-size: 15,
+        font-family: "Bagel Fat One"
+      }
+    }
+  }
+
+  dial = frame {
+    doc: "The thumb-sized tuning dial. Drag anywhere on it; the needle snaps to a station when it gets close.",
+    left: 16px,
+    top: 376px,
+    width: 358px,
+    height: 56px,
+    fill: colorTokens.stickers.mint,
+    border: {color: colorTokens.stickers.ink, width: 3px},
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.stickers.ink,
+        offset: point(3px, 4px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 14px,
+    overflow: .clip,
+    children: [
+      dialTick88,
+      dialTick89,
+      dialTick90,
+      dialTick91,
+      dialTick92,
+      dialTick93,
+      dialTick94,
+      dialTick95,
+      dialTick96,
+      dialTick97,
+      dialTick98,
+      dialTick99,
+      dialTick100,
+      dialTick101,
+      dialTick102,
+      dialTick103,
+      dialTick104,
+      dialTick105,
+      dialTick106,
+      dialTick107,
+      dialTick108,
+      dialLabel88,
+      dialLabel92,
+      dialLabel96,
+      dialLabel100,
+      dialLabel104,
+      dialLabel108,
+      dialMarkWxpn,
+      dialMarkWwoz,
+      dialMarkWdcb,
+      dialMarkTrueBlues,
+      dialMarkAllBlues,
+      dialMarkTooMuch,
+      dialMarkKbrh,
+      dialNeedle
+    ],
+
+    dialTick88 = frame {
+      left: 15px,
+      top: 34px,
+      width: 2px,
+      height: 14px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick89 = frame {
+      left: 31px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick90 = frame {
+      left: 48px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick91 = frame {
+      left: 64px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick92 = frame {
+      left: 80px,
+      top: 34px,
+      width: 2px,
+      height: 14px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick93 = frame {
+      left: 97px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick94 = frame {
+      left: 113px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick95 = frame {
+      left: 129px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick96 = frame {
+      left: 145px,
+      top: 34px,
+      width: 2px,
+      height: 14px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick97 = frame {
+      left: 162px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick98 = frame {
+      left: 178px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick99 = frame {
+      left: 194px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick100 = frame {
+      left: 211px,
+      top: 34px,
+      width: 2px,
+      height: 14px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick101 = frame {
+      left: 227px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick102 = frame {
+      left: 243px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick103 = frame {
+      left: 259px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick104 = frame {
+      left: 276px,
+      top: 34px,
+      width: 2px,
+      height: 14px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick105 = frame {
+      left: 292px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick106 = frame {
+      left: 308px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick107 = frame {
+      left: 325px,
+      top: 40px,
+      width: 2px,
+      height: 8px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialTick108 = frame {
+      left: 341px,
+      top: 34px,
+      width: 2px,
+      height: 14px,
+      fill: colorTokens.stickers.ink
+    }
+
+    dialLabel88 = text {
+      left: 4px,
+      top: 5px,
+      width: 24px,
+      fill: colorTokens.stickers.ink,
+      contents: "88",
+      font-size: 11,
+      font-family: "Bricolage Grotesque",
+      font-style: "SemiBold",
+      align: .center
+    }
+
+    dialLabel92 = text {
+      left: 69px,
+      top: 5px,
+      width: 24px,
+      fill: colorTokens.stickers.ink,
+      contents: "92",
+      font-size: 11,
+      font-family: "Bricolage Grotesque",
+      font-style: "SemiBold",
+      align: .center
+    }
+
+    dialLabel96 = text {
+      left: 134px,
+      top: 5px,
+      width: 24px,
+      fill: colorTokens.stickers.ink,
+      contents: "96",
+      font-size: 11,
+      font-family: "Bricolage Grotesque",
+      font-style: "SemiBold",
+      align: .center
+    }
+
+    dialLabel100 = text {
+      left: 200px,
+      top: 5px,
+      width: 24px,
+      fill: colorTokens.stickers.ink,
+      contents: "100",
+      font-size: 11,
+      font-family: "Bricolage Grotesque",
+      font-style: "SemiBold",
+      align: .center
+    }
+
+    dialLabel104 = text {
+      left: 265px,
+      top: 5px,
+      width: 24px,
+      fill: colorTokens.stickers.ink,
+      contents: "104",
+      font-size: 11,
+      font-family: "Bricolage Grotesque",
+      font-style: "SemiBold",
+      align: .center
+    }
+
+    dialLabel108 = text {
+      left: 330px,
+      top: 5px,
+      width: 24px,
+      fill: colorTokens.stickers.ink,
+      contents: "108",
+      font-size: 11,
+      font-family: "Bricolage Grotesque",
+      font-style: "SemiBold",
+      align: .center
+    }
+
+    dialMarkWxpn = frame {
+      left: 19px,
+      top: 34px,
+      width: 10px,
+      height: 10px,
+      fill: colorTokens.stickers.bubblegum,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 5px
+    }
+
+    dialMarkWwoz = frame {
+      left: 55px,
+      top: 34px,
+      width: 10px,
+      height: 10px,
+      fill: colorTokens.stickers.bubblegum,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 5px
+    }
+
+    dialMarkWdcb = frame {
+      left: 58px,
+      top: 34px,
+      width: 10px,
+      height: 10px,
+      fill: colorTokens.stickers.bubblegum,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 5px
+    }
+
+    dialMarkTrueBlues = frame {
+      left: 117px,
+      top: 34px,
+      width: 10px,
+      height: 10px,
+      fill: colorTokens.stickers.bubblegum,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 5px
+    }
+
+    dialMarkAllBlues = frame {
+      left: 192px,
+      top: 34px,
+      width: 10px,
+      height: 10px,
+      fill: colorTokens.stickers.bubblegum,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 5px
+    }
+
+    dialMarkTooMuch = frame {
+      left: 234px,
+      top: 34px,
+      width: 10px,
+      height: 10px,
+      fill: colorTokens.stickers.bubblegum,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 5px
+    }
+
+    dialMarkKbrh = frame {
+      left: 293px,
+      top: 34px,
+      width: 10px,
+      height: 10px,
+      fill: colorTokens.stickers.bubblegum,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 5px
+    }
+
+    dialNeedle = frame {
+      left: 58px,
+      top: 0px,
+      width: 4px,
+      height: 56px,
+      fill: colorTokens.stickers.tangerine
+    }
+  }
+
+  tuneHint = text {
+    left: 0px,
+    top: 442px,
+    width: 390px,
+    fill: colorTokens.stickers.ink,
+    contents: "slide along the dial to tune",
+    font-size: 12,
+    font-family: "Bricolage Grotesque",
+    font-style: "Regular",
+    align: .center
+  }
+
+  nowPlayingCard = frame {
+    doc: "The song that is on right now.",
+    left: 14px,
+    top: 486px,
+    width: 166px,
+    transform: [0.998, 0.07, 0, -0.07, 0.998, 0],
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    fill: colorTokens.stickers.paper,
+    border: {color: colorTokens.stickers.ink, width: 3px},
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.stickers.ink,
+        offset: point(4px, 5px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 16px,
+    padding: 14px,
+    children: [songTitle, songArtist, songStation],
+
+    songTitle = text {
+      width: 100%,
+      fill: colorTokens.stickers.ink,
+      contents: "Right Place Wrong Time",
+      font-size: 19,
+      font-family: "Bagel Fat One",
+      line-height: 1.05
+    }
+
+    songArtist = text {
+      fill: colorTokens.stickers.ink,
+      contents: "Dr. John",
+      font-size: 14,
+      font-family: "Bricolage Grotesque",
+      font-style: "Bold"
+    }
+
+    songStation = text {
+      fill: colorTokens.stickers.ink,
+      contents: "on WWOZ 90.7",
+      font-size: 13,
+      font-family: "Bricolage Grotesque",
+      font-style: "Regular"
+    }
+  }
+
+  whereCard = frame {
+    doc: "Where the music is coming from, with its local time and sky.",
+    left: 206px,
+    top: 480px,
+    width: 166px,
+    transform: [0.998, -0.07, 0, 0.07, 0.998, 0],
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    fill: colorTokens.stickers.paper,
+    border: {color: colorTokens.stickers.ink, width: 3px},
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.stickers.ink,
+        offset: point(4px, 5px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 16px,
+    padding: 14px,
+    children: [sky, cityName, localTime],
+
+    sky = asset {
+      width: 44px,
+      height: 33px,
+      fill: colorTokens.stickers.ink,
+      contents: nightSky
+    }
+
+    cityName = text {
+      width: 100%,
+      fill: colorTokens.stickers.ink,
+      contents: "New Orleans",
+      font-size: 19,
+      font-family: "Bagel Fat One",
+      line-height: 1.05
+    }
+
+    localTime = text {
+      width: 100%,
+      fill: colorTokens.stickers.ink,
+      contents: "9:42 on a Friday night",
+      font-size: 13,
+      font-family: "Bricolage Grotesque",
+      font-style: "Regular"
+    }
+  }
+
+  controls = frame {
+    left: 0px,
+    top: 640px,
+    width: 390px,
+    layout: {
+      stack: {justify-content: .center, align-items: .center, item-gap: 20px}
+    },
+    children: [previousButton, playButton, nextButton],
+
+    previousButton = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.paper,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 22px,
+      children: previousGlyph,
+
+      previousGlyph = asset {
+        width: 16px,
+        height: 16px,
+        fill: colorTokens.stickers.ink,
+        contents: previousIcon
+      }
+    }
+
+    playButton = frame {
+      width: 64px,
+      height: 64px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.ink,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.stickers.bubblegum,
+          offset: point(3px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 32px,
+      children: playGlyph,
+
+      playGlyph = asset {
+        width: 24px,
+        height: 24px,
+        fill: colorTokens.stickers.bus-yellow,
+        contents: playIcon
+      }
+    }
+
+    nextButton = frame {
+      width: 44px,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.paper,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 22px,
+      children: nextGlyph,
+
+      nextGlyph = asset {
+        width: 16px,
+        height: 16px,
+        fill: colorTokens.stickers.ink,
+        contents: nextIcon
+      }
+    }
+  }
+
+  stickerRow = frame {
+    left: 0px,
+    top: 734px,
+    width: 390px,
+    layout: {stack: {justify-content: .center, item-gap: 6px}},
+    children: [countryPick, gospelPick, bluesPick, fusionPick, afrobeatsPick],
+
+    countryPick = frame {
+      width: 64px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 6px}},
+      children: [countryPickSticker, countryPickLabel],
+
+      countryPickSticker = frame {
+        width: 52px,
+        height: 52px,
+        transform: [0.99, 0.139, 0, -0.139, 0.99, 0],
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.stickers.tangerine,
+        border: {color: colorTokens.stickers.ink, width: 3px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.stickers.ink,
+            offset: point(2px, 3px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 26px,
+        children: countryPickHole,
+
+        countryPickHole = frame {
+          width: 14px,
+          height: 14px,
+          fill: colorTokens.stickers.paper,
+          border: {color: colorTokens.stickers.ink, width: 2px},
+          corner-radius: 7px
+        }
+      }
+
+      countryPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "country",
+        font-size: 12,
+        font-family: "Bricolage Grotesque",
+        font-style: "Regular"
+      }
+    }
+
+    gospelPick = frame {
+      width: 64px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 6px}},
+      children: [gospelPickSticker, gospelPickLabel],
+
+      gospelPickSticker = frame {
+        width: 52px,
+        height: 52px,
+        transform: [0.995, -0.105, 0, 0.105, 0.995, 0],
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.stickers.paper,
+        border: {color: colorTokens.stickers.ink, width: 3px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.stickers.ink,
+            offset: point(2px, 3px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 26px,
+        children: gospelPickHole,
+
+        gospelPickHole = frame {
+          width: 14px,
+          height: 14px,
+          fill: colorTokens.stickers.paper,
+          border: {color: colorTokens.stickers.ink, width: 2px},
+          corner-radius: 7px
+        }
+      }
+
+      gospelPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "gospel",
+        font-size: 12,
+        font-family: "Bricolage Grotesque",
+        font-style: "Regular"
+      }
+    }
+
+    bluesPick = frame {
+      width: 64px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 6px}},
+      children: [bluesPickGap, bluesPickLabel],
+
+      bluesPickGap = frame {
+        width: 52px,
+        height: 52px,
+        border: {color: colorTokens.stickers.ink, width: 2px, dash: [5px, 4px]},
+        corner-radius: 26px
+      }
+
+      bluesPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "blues",
+        font-size: 12,
+        font-family: "Bricolage Grotesque",
+        font-style: "SemiBold",
+        underline: .single
+      }
+    }
+
+    fusionPick = frame {
+      width: 64px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 6px}},
+      children: [fusionPickSticker, fusionPickLabel],
+
+      fusionPickSticker = frame {
+        width: 52px,
+        height: 52px,
+        transform: [0.996, 0.087, 0, -0.087, 0.996, 0],
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.stickers.mint,
+        border: {color: colorTokens.stickers.ink, width: 3px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.stickers.ink,
+            offset: point(2px, 3px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 26px,
+        children: fusionPickHole,
+
+        fusionPickHole = frame {
+          width: 14px,
+          height: 14px,
+          fill: colorTokens.stickers.paper,
+          border: {color: colorTokens.stickers.ink, width: 2px},
+          corner-radius: 7px
+        }
+      }
+
+      fusionPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "fusion",
+        font-size: 12,
+        font-family: "Bricolage Grotesque",
+        font-style: "Regular"
+      }
+    }
+
+    afrobeatsPick = frame {
+      width: 64px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 6px}},
+      children: [afrobeatsPickSticker, afrobeatsPickLabel],
+
+      afrobeatsPickSticker = frame {
+        width: 52px,
+        height: 52px,
+        transform: [0.988, -0.156, 0, 0.156, 0.988, 0],
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.stickers.cobalt,
+        border: {color: colorTokens.stickers.ink, width: 3px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.stickers.ink,
+            offset: point(2px, 3px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 26px,
+        children: afrobeatsPickHole,
+
+        afrobeatsPickHole = frame {
+          width: 14px,
+          height: 14px,
+          fill: colorTokens.stickers.paper,
+          border: {color: colorTokens.stickers.ink, width: 2px},
+          corner-radius: 7px
+        }
+      }
+
+      afrobeatsPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "afrobeats",
+        font-size: 12,
+        font-family: "Bricolage Grotesque",
+        font-style: "Regular"
+      }
+    }
+  }
+}
+
+homeMobileBetweenStations = frame : homeMobileScreen {
+  doc: "Phone, between stations: static, and the boombox drains back to a pencil sketch.",
+  left: 800px,
+
+  boombox {
+    bodyColour {
+      fill[0].color: colorTokens.stickers.paper
+    }
+
+    leftSpeakerColour {
+      fill[0].color: colorTokens.stickers.paper
+    }
+
+    rightSpeakerColour {
+      fill[0].color: colorTokens.stickers.paper
+    }
+
+    tunerWindow {
+      fill[0].color: colorTokens.stickers.paper,
+
+      windowNeedle {
+        left: 54px
+      }
+    }
+
+    slotSticker {
+      fill[0].color: colorTokens.stickers.paper,
+      border[0].color: colorTokens.stickers.ink,
+
+      slotStickerLabel {
+        fill[0].color: colorTokens.stickers.ink
+      }
+    }
+  }
+
+  dial {
+    fill[0].color: colorTokens.stickers.paper,
+
+    dialNeedle {
+      left: 89px
+    }
+  }
+
+  whereCard {
+    sky {
+      display: .none
+    }
+
+    cityName {
+      contents: "somewhere"
+    }
+
+    localTime {
+      contents: "between New Orleans and Chicago"
+    }
+  }
+
+  nowPlayingCard {
+    songTitle {
+      contents: "kssshhhh..."
+    }
+
+    songArtist {
+      contents: "just static"
+    }
+
+    songStation {
+      contents: "keep sliding"
+    }
+  }
+}

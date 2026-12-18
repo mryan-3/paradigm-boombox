@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- handle -->
+  <path d="M152 110 C150 52 158 38 214 37 L388 35 C442 36 451 50 449 110"/>
+  <path d="M174 110 C173 66 180 58 220 57 L382 56 C420 57 428 66 427 110"/>
+  <!-- antenna -->
+  <path d="M468 104 L575 14"/>
+  <circle cx="577" cy="12" r="6" fill="#000"/>
+  <path d="M460 112 L474 100"/>
+  <!-- body, a little wobbly -->
+  <path d="M70 106 L530 103 C552 103 562 114 563 136 L566 316 C566 338 554 348 532 348 L70 351 C48 351 38 340 37 318 L35 138 C35 116 47 106 70 106 Z"/>
+  <path d="M42 152 L558 148"/>
+  <!-- tuning window -->
+  <rect x="70" y="114" width="390" height="30" rx="6"/>
+  <circle cx="512" cy="128" r="9"/>
+  <circle cx="480" cy="128" r="9"/>
+  <!-- left speaker -->
+  <circle cx="148" cy="246" r="80"/>
+  <circle cx="148" cy="246" r="64"/>
+  <circle cx="148" cy="246" r="36"/>
+  <circle cx="148" cy="246" r="14" fill="#000"/>
+  <!-- right speaker -->
+  <circle cx="452" cy="246" r="80"/>
+  <circle cx="452" cy="246" r="64"/>
+  <circle cx="452" cy="246" r="36"/>
+  <circle cx="452" cy="246" r="14" fill="#000"/>
+  <!-- disc window -->
+  <circle cx="300" cy="238" r="60"/>
+  <circle cx="300" cy="238" r="46" stroke-width="2.5"/>
+  <circle cx="300" cy="238" r="30" stroke-width="2"/>
+  <circle cx="300" cy="238" r="9"/>
+  <path d="M268 214 C276 204 288 199 300 199" stroke-width="2.5"/>
+  <!-- small controls under disc -->
+  <path d="M262 318 L338 318"/>
+  <circle cx="300" cy="318" r="7" fill="#000"/>
+  <!-- feet -->
+  <path d="M86 351 L86 362 L130 362 L130 350"/>
+  <path d="M470 349 L470 361 L514 361 L514 348"/>
+  <!-- pencil shading -->
+  <g stroke-width="2">
+    <path d="M520 330 L548 302"/><path d="M506 340 L548 298"/><path d="M494 344 L536 302"/>
+    <path d="M52 336 L72 316"/><path d="M50 322 L66 306"/>
+    <path d="M232 340 L248 324"/><path d="M244 342 L262 324"/>
+  </g>
+</svg>

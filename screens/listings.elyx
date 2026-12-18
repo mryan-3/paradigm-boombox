@@ -1,0 +1,689 @@
+use "resources/fonts/Bungee-Regular.ttf"
+use "resources/fonts/CourierPrime-Regular.ttf"
+use "resources/fonts/CourierPrime-Bold.ttf"
+
+import "tokens/listings-colors.elyx" as colorTokens
+import "resources/assets/doodles/boombox-lines.svg" as boomboxLines
+import "resources/assets/doodles/starburst.svg" as starburst
+import "resources/assets/icons/play.svg" as playIcon
+import "resources/assets/icons/previous.svg" as previousIcon
+import "resources/assets/icons/next.svg" as nextIcon
+
+export listingsScreen = frame {
+  doc: "Direction 2, Listings: a newspaper's radio page. Stations are printed like the evening listings, genres like a stock table, and the boombox is the advert in the middle. Playing Blues.",
+  width: 1440px,
+  height: 900px,
+  fill: colorTokens.listings.newsprint,
+  overflow: .clip,
+  children: [dateline, title, leftColumn, centreColumn, rightColumn, footerRule],
+
+  dateline = frame {
+    left: 40px,
+    top: 24px,
+    width: 1360px,
+    layout: {stack: {justify-content: .space-between}},
+    border: [
+      {color: colorTokens.listings.ink, width: 3px, sides: .top},
+      {color: colorTokens.listings.ink, sides: .bottom}
+    ],
+    padding: [8px, 0px],
+    children: [datelineLeft, datelineRight],
+
+    datelineLeft = text {
+      fill: colorTokens.listings.ink,
+      contents: "No. 1   Friday, 18 December 2026   Free, every night",
+      font-size: 14,
+      font-family: "Courier Prime"
+    }
+
+    datelineRight = text {
+      fill: colorTokens.listings.ink,
+      contents: "34 stations on tonight's dial",
+      font-size: 14,
+      font-family: "Courier Prime"
+    }
+  }
+
+  title = text {
+    left: 40px,
+    top: 72px,
+    width: 1360px,
+    fill: colorTokens.listings.ink,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.listings.crimson,
+        offset: point(7px, 7px),
+        blur-radius: 0px
+      }
+    },
+    contents: "PARADIGM BOOMBOX",
+    font-size: 112,
+    font-family: "Bungee",
+    letter-spacing: -2%,
+    align: .center
+  }
+
+  leftColumn = frame {
+    left: 40px,
+    top: 244px,
+    width: 400px,
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [
+      leftHeading,
+      leftNote,
+      leftSpacer,
+      bluesRow1,
+      bluesRow2,
+      bluesRow3,
+      bluesRow4,
+      bluesRow5,
+      bluesRow6,
+      bluesRow7,
+      adSpacer,
+      searchAd
+    ],
+
+    leftHeading = text {
+      fill: colorTokens.listings.ink,
+      contents: "THE BLUES PAGE",
+      font-size: 26,
+      font-family: "Bungee"
+    }
+
+    leftSpacer = frame {
+      width: 100%,
+      height: 8px
+    }
+
+    leftNote = text {
+      width: 100%,
+      fill: colorTokens.listings.olive,
+      contents: "Seven stations playing the blues right now. Pick one, we'll find it on the dial.",
+      font-size: 14,
+      font-family: "Courier Prime"
+    }
+
+    bluesRow1 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      fill: colorTokens.listings.amber,
+      padding: [7px, 8px],
+      children: bluesRow1Text,
+
+      bluesRow1Text = text {
+        fill: colorTokens.listings.ink,
+        contents: "WWOZ 90.7 .............. New Orleans",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Bold"
+      }
+    }
+
+    bluesRow2 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [7px, 8px],
+      children: bluesRow2Text,
+
+      bluesRow2Text = text {
+        fill: colorTokens.listings.ink,
+        contents: "181.FM True Blues ......... Virginia",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Regular"
+      }
+    }
+
+    bluesRow3 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [7px, 8px],
+      children: bluesRow3Text,
+
+      bluesRow3Text = text {
+        fill: colorTokens.listings.ink,
+        contents: "WDCB 90.9 .................. Chicago",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Regular"
+      }
+    }
+
+    bluesRow4 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [7px, 8px],
+      children: bluesRow4Text,
+
+      bluesRow4Text = text {
+        fill: colorTokens.listings.ink,
+        contents: "WXPN 88.5 ............. Philadelphia",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Regular"
+      }
+    }
+
+    bluesRow5 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [7px, 8px],
+      children: bluesRow5Text,
+
+      bluesRow5Text = text {
+        fill: colorTokens.listings.ink,
+        contents: "KBRH AM 1260 ........... Baton Rouge",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Regular"
+      }
+    }
+
+    bluesRow6 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [7px, 8px],
+      children: bluesRow6Text,
+
+      bluesRow6Text = text {
+        fill: colorTokens.listings.ink,
+        contents: "All Blues Radio ........ S. Carolina",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Regular"
+      }
+    }
+
+    bluesRow7 = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [7px, 8px],
+      children: bluesRow7Text,
+
+      bluesRow7Text = text {
+        fill: colorTokens.listings.ink,
+        contents: "Too Much Too Soon ..... Pennsylvania",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Regular"
+      }
+    }
+
+    adSpacer = frame {
+      width: 100%,
+      height: 24px
+    }
+
+    searchAd = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      fill: colorTokens.listings.paper-white,
+      border: {color: colorTokens.listings.ink, width: 2px},
+      padding: 16px,
+      children: [searchAdHeading, searchAdField],
+
+      searchAdHeading = text {
+        fill: colorTokens.listings.crimson,
+        contents: "WANTED: A GOOD STATION",
+        font-size: 18,
+        font-family: "Bungee"
+      }
+
+      searchAdField = frame {
+        width: 100%,
+        layout: {stack: {}},
+        border: {color: colorTokens.listings.ink, dash: [4px, 3px]},
+        padding: [10px, 12px],
+        children: searchAdPlaceholder,
+
+        searchAdPlaceholder = text {
+          fill: colorTokens.listings.olive,
+          contents: "type a city, a station, a song...",
+          font-size: 15,
+          font-family: "Courier Prime"
+        }
+      }
+    }
+  }
+
+  centreColumn = frame {
+    left: 470px,
+    top: 244px,
+    width: 500px,
+    height: 590px,
+    border: {color: colorTokens.listings.ink, sides: [.left, .right]},
+    children: [
+      onAirBurst,
+      onAirLabel,
+      boombox,
+      nowPlayingSong,
+      nowPlayingStation,
+      volume
+    ],
+
+    onAirBurst = asset {
+      left: 336px,
+      top: 0px,
+      width: 160px,
+      height: 160px,
+      fill: colorTokens.listings.crimson,
+      contents: starburst
+    }
+
+    onAirLabel = text {
+      left: 376px,
+      top: 64px,
+      transform: [0.966, 0.259, 0, -0.259, 0.966, 0],
+      fill: colorTokens.listings.paper-white,
+      contents: "ON AIR",
+      font-size: 20,
+      font-family: "Bungee"
+    }
+
+    boombox = asset {
+      left: 20px,
+      top: 110px,
+      width: 460px,
+      height: 291px,
+      fill: colorTokens.listings.ink,
+      contents: boomboxLines
+    }
+
+    nowPlayingSong = text {
+      left: 0px,
+      top: 432px,
+      width: 500px,
+      fill: colorTokens.listings.ink,
+      contents: "Dr. John, Right Place Wrong Time",
+      font-size: 20,
+      font-family: "Courier Prime",
+      font-style: "Bold",
+      align: .center
+    }
+
+    nowPlayingStation = text {
+      left: 0px,
+      top: 464px,
+      width: 500px,
+      fill: colorTokens.listings.olive,
+      contents: "on WWOZ 90.7 out of New Orleans",
+      font-size: 15,
+      font-family: "Courier Prime",
+      align: .center
+    }
+
+    volume = frame {
+      left: 110px,
+      top: 520px,
+      width: 280px,
+      layout: {stack: {align-items: .end, item-gap: 6px}},
+      children: [
+        volumeLabel,
+        volumeBar1,
+        volumeBar2,
+        volumeBar3,
+        volumeBar4,
+        volumeBar5,
+        volumeBar6,
+        volumeBar7,
+        volumeBar8,
+        volumeBar9,
+        volumeBar10
+      ],
+
+      volumeLabel = text {
+        width: 64px,
+        fill: colorTokens.listings.ink,
+        contents: "LOUD",
+        font-size: 18,
+        font-family: "Bungee"
+      }
+
+      volumeBar1 = frame {
+        width: 14px,
+        height: 13px,
+        fill: colorTokens.listings.ink,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar2 = frame {
+        width: 14px,
+        height: 16px,
+        fill: colorTokens.listings.ink,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar3 = frame {
+        width: 14px,
+        height: 19px,
+        fill: colorTokens.listings.ink,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar4 = frame {
+        width: 14px,
+        height: 22px,
+        fill: colorTokens.listings.ink,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar5 = frame {
+        width: 14px,
+        height: 25px,
+        fill: colorTokens.listings.ink,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar6 = frame {
+        width: 14px,
+        height: 28px,
+        fill: colorTokens.listings.ink,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar7 = frame {
+        width: 14px,
+        height: 31px,
+        fill: colorTokens.listings.ink,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar8 = frame {
+        width: 14px,
+        height: 34px,
+        fill: colorTokens.listings.newsprint,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar9 = frame {
+        width: 14px,
+        height: 37px,
+        fill: colorTokens.listings.newsprint,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+
+      volumeBar10 = frame {
+        width: 14px,
+        height: 40px,
+        fill: colorTokens.listings.newsprint,
+        border: {color: colorTokens.listings.ink, width: 2px}
+      }
+    }
+  }
+
+  rightColumn = frame {
+    left: 1000px,
+    top: 244px,
+    width: 400px,
+    layout: {stack: {direction: .column}},
+    children: [
+      rightHeading,
+      genreCountry,
+      genreGospel,
+      genreBlues,
+      genreFusion,
+      genreAfrobeats,
+      transport
+    ],
+
+    rightHeading = text {
+      fill: colorTokens.listings.ink,
+      contents: "TONIGHT'S DIAL",
+      font-size: 26,
+      font-family: "Bungee"
+    }
+
+    genreCountry = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      border: {color: colorTokens.listings.ink, sides: .bottom},
+      padding: 10px,
+      children: [genreCountryGenre, genreCountryCount, genreCountryCities],
+
+      genreCountryGenre = text {
+        width: 130px,
+        fill: colorTokens.listings.ink,
+        contents: "COUNTRY",
+        font-size: 18,
+        font-family: "Bungee"
+      }
+
+      genreCountryCount = text {
+        width: 28px,
+        fill: colorTokens.listings.ink,
+        contents: "7",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Bold"
+      }
+
+      genreCountryCities = text {
+        fill: colorTokens.listings.olive,
+        contents: "Virginia, Texas",
+        font-size: 13,
+        font-family: "Courier Prime"
+      }
+    }
+
+    genreGospel = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      border: {color: colorTokens.listings.ink, sides: .bottom},
+      padding: 10px,
+      children: [genreGospelGenre, genreGospelCount, genreGospelCities],
+
+      genreGospelGenre = text {
+        width: 130px,
+        fill: colorTokens.listings.ink,
+        contents: "GOSPEL",
+        font-size: 18,
+        font-family: "Bungee"
+      }
+
+      genreGospelCount = text {
+        width: 28px,
+        fill: colorTokens.listings.ink,
+        contents: "7",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Bold"
+      }
+
+      genreGospelCities = text {
+        fill: colorTokens.listings.olive,
+        contents: "Atlanta, Key West",
+        font-size: 13,
+        font-family: "Courier Prime"
+      }
+    }
+
+    genreBlues = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: colorTokens.listings.ink,
+      border: {color: colorTokens.listings.ink, sides: .bottom},
+      padding: 10px,
+      children: [genreBluesGenre, genreBluesCount, genreBluesCities],
+
+      genreBluesGenre = text {
+        width: 130px,
+        fill: colorTokens.listings.newsprint,
+        contents: "BLUES",
+        font-size: 18,
+        font-family: "Bungee"
+      }
+
+      genreBluesCount = text {
+        width: 28px,
+        fill: colorTokens.listings.newsprint,
+        contents: "7",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Bold"
+      }
+
+      genreBluesCities = text {
+        fill: colorTokens.listings.amber,
+        contents: "New Orleans, Chicago",
+        font-size: 13,
+        font-family: "Courier Prime"
+      }
+    }
+
+    genreFusion = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      border: {color: colorTokens.listings.ink, sides: .bottom},
+      padding: 10px,
+      children: [genreFusionGenre, genreFusionCount, genreFusionCities],
+
+      genreFusionGenre = text {
+        width: 130px,
+        fill: colorTokens.listings.ink,
+        contents: "FUSION",
+        font-size: 18,
+        font-family: "Bungee"
+      }
+
+      genreFusionCount = text {
+        width: 28px,
+        fill: colorTokens.listings.ink,
+        contents: "7",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Bold"
+      }
+
+      genreFusionCities = text {
+        fill: colorTokens.listings.olive,
+        contents: "Tokyo, Kanagawa",
+        font-size: 13,
+        font-family: "Courier Prime"
+      }
+    }
+
+    genreAfrobeats = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      border: {color: colorTokens.listings.ink, sides: .bottom},
+      padding: 10px,
+      children: [genreAfrobeatsGenre, genreAfrobeatsCount, genreAfrobeatsCities],
+
+      genreAfrobeatsGenre = text {
+        width: 130px,
+        fill: colorTokens.listings.ink,
+        contents: "AFROBEATS",
+        font-size: 18,
+        font-family: "Bungee"
+      }
+
+      genreAfrobeatsCount = text {
+        width: 28px,
+        fill: colorTokens.listings.ink,
+        contents: "6",
+        font-size: 16,
+        font-family: "Courier Prime",
+        font-style: "Bold"
+      }
+
+      genreAfrobeatsCities = text {
+        fill: colorTokens.listings.olive,
+        contents: "Lagos, Abidjan, Paris",
+        font-size: 13,
+        font-family: "Courier Prime"
+      }
+    }
+
+    transport = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 10px}},
+      padding: [28px, 0px, 0px],
+      children: [previousButton, playButton, nextButton],
+
+      previousButton = frame {
+        width: 56px,
+        height: 56px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.listings.paper-white,
+        border: {color: colorTokens.listings.ink, width: 2px},
+        children: previousGlyph,
+
+        previousGlyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: colorTokens.listings.ink,
+          contents: previousIcon
+        }
+      }
+
+      playButton = frame {
+        width: 240px,
+        height: 56px,
+        layout: {
+          stack: {
+            justify-content: .center,
+            align-items: .center,
+            item-gap: 10px
+          }
+        },
+        fill: colorTokens.listings.amber,
+        border: {color: colorTokens.listings.ink, width: 2px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.listings.ink,
+            offset: point(5px, 5px),
+            blur-radius: 0px
+          }
+        },
+        children: [playGlyph, playLabel],
+
+        playGlyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: colorTokens.listings.ink,
+          contents: playIcon
+        }
+
+        playLabel = text {
+          fill: colorTokens.listings.ink,
+          contents: "TURN IT ON",
+          font-size: 18,
+          font-family: "Bungee"
+        }
+      }
+
+      nextButton = frame {
+        width: 56px,
+        height: 56px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.listings.paper-white,
+        border: {color: colorTokens.listings.ink, width: 2px},
+        children: nextGlyph,
+
+        nextGlyph = asset {
+          width: 20px,
+          height: 20px,
+          fill: colorTokens.listings.ink,
+          contents: nextIcon
+        }
+      }
+    }
+  }
+
+  footerRule = frame {
+    left: 40px,
+    top: 848px,
+    width: 1360px,
+    layout: {stack: {}},
+    border: {color: colorTokens.listings.ink, width: 3px, sides: .top},
+    padding: [8px, 0px],
+    children: footerText,
+
+    footerText = text {
+      fill: colorTokens.listings.olive,
+      contents: "Stations come and go. If one goes quiet, turn the dial and try the next.",
+      font-size: 13,
+      font-family: "Courier Prime"
+    }
+  }
+}

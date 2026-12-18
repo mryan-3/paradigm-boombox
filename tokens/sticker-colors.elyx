@@ -1,0 +1,11 @@
+// Sticker direction: school-bus yellow page, fat black outlines, flat bright sticker colours.
+export stickers = tokens {
+  bus-yellow: #ffd600,
+  ink: #111111,
+  bubblegum: #ff66c8,
+  cobalt: #2340ff,
+  tangerine: #ff5a1f,
+  mint: #3ddc97,
+  paper: #fffdf6,
+  cream: #f3eee2
+}

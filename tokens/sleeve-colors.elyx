@@ -1,0 +1,8 @@
+// Record-sleeve direction: black sleeve, white print, one loud red.
+export sleeve = tokens {
+  frame-red: #ff2b1c,
+  sleeve-black: #0e0e0e,
+  print-white: #f4f1ea,
+  faded: #8c8a84,
+  rule: #2e2e2c
+}

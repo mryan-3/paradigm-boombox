@@ -1,0 +1,51 @@
+import "screens/sleeve.elyx" as sleeve
+import "screens/listings.elyx" as listings
+import "screens/stickers.elyx" as stickers
+import "screens/stickers-quiet.elyx" as stickersQuiet
+import "screens/home.elyx" as home
+import "screens/home-mobile.elyx" as homeMobile
+
+sleeveDirection = frame : sleeve.sleeveScreen {
+  left: 0px,
+  top: 0px
+}
+
+listingsDirection = frame : listings.listingsScreen {
+  left: 1840px,
+  top: 0px
+}
+
+stickersDirection = frame : stickers.stickersScreen {
+  left: 3680px,
+  top: 0px
+}
+
+quietYellowDirection = frame : stickersQuiet.stickersQuietScreen {
+  left: 0px,
+  top: 1300px
+}
+
+quietCreamDirection = frame : stickersQuiet.stickersQuietCream {
+  left: 1840px,
+  top: 1300px
+}
+
+homeDirection = frame : home.homeScreen {
+  left: 0px,
+  top: 2600px
+}
+
+homeBetweenStationsDirection = frame : home.homeBetweenStations {
+  left: 1840px,
+  top: 2600px
+}
+
+homeMobileDirection = frame : homeMobile.homeMobileScreen {
+  left: 0px,
+  top: 3900px
+}
+
+homeMobileBetweenStationsDirection = frame : homeMobile.homeMobileBetweenStations {
+  left: 800px,
+  top: 3900px
+}

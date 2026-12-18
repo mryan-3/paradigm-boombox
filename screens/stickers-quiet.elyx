@@ -1,0 +1,473 @@
+use "resources/fonts/BagelFatOne-Regular.ttf"
+use "resources/fonts/BricolageGrotesque[opsz,wdth,wght].ttf"
+
+import "tokens/sticker-colors.elyx" as colorTokens
+import "resources/assets/doodles/boombox-lines.svg" as boomboxLines
+import "resources/assets/doodles/arrow-curl-back.svg" as arrowBack
+import "resources/assets/icons/play.svg" as playIcon
+import "resources/assets/icons/previous.svg" as previousIcon
+import "resources/assets/icons/next.svg" as nextIcon
+import "resources/assets/icons/sound-on.svg" as soundIcon
+
+@variants(stickersQuietCream)
+export stickersQuietScreen = frame {
+  doc: "Stickers, quiet: the boombox is the page. Its little screen shows the station, one row of controls and one row of genre stickers sit under it. Blues is in the slot, so its spot in the row is empty.",
+  width: 1440px,
+  height: 900px,
+  fill: colorTokens.stickers.bus-yellow,
+  overflow: .clip,
+  children: [intro, soundToggle, boombox, spinHint, controls, stickerRow],
+
+  intro = frame {
+    left: 40px,
+    top: 32px,
+    width: 380px,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [wordmark, introLine],
+
+    wordmark = text {
+      fill: colorTokens.stickers.ink,
+      contents: "paradigm boombox",
+      font-size: 24,
+      font-family: "Bagel Fat One"
+    }
+
+    introLine = text {
+      width: 100%,
+      fill: colorTokens.stickers.ink,
+      contents: "Live radio from 34 stations. Drop a sticker in the slot and press play.",
+      font-size: 14,
+      font-family: "Bricolage Grotesque",
+      font-style: "Regular"
+    }
+  }
+
+  soundToggle = frame {
+    top: 34px,
+    right: 40px,
+    layout: {stack: {align-items: .center, item-gap: 6px}},
+    children: [soundGlyph, soundLabel],
+
+    soundGlyph = asset {
+      width: 18px,
+      height: 18px,
+      fill: colorTokens.stickers.ink,
+      contents: soundIcon
+    }
+
+    soundLabel = text {
+      fill: colorTokens.stickers.ink,
+      contents: "sound on",
+      font-size: 13,
+      font-family: "Bricolage Grotesque",
+      font-style: "Regular"
+    }
+  }
+
+  boombox = frame {
+    doc: "Stand-in for the 3D boombox. Drag to spin it. The screen shows the station; next and previous move through the stations in this genre.",
+    left: 330px,
+    top: 96px,
+    width: 780px,
+    height: 494px,
+    children: [
+      bodyColour,
+      leftSpeakerColour,
+      rightSpeakerColour,
+      boomboxDrawing,
+      stationScreen,
+      slotSticker
+    ],
+
+    bodyColour = shape {
+      left: 48px,
+      top: 136px,
+      width: 686px,
+      height: 318px,
+      fill: colorTokens.stickers.bubblegum,
+      type: .rect,
+      corner-radius: 36px
+    }
+
+    leftSpeakerColour = shape {
+      left: 88px,
+      top: 216px,
+      width: 208px,
+      height: 208px,
+      fill: colorTokens.stickers.cobalt,
+      type: .ellipse
+    }
+
+    rightSpeakerColour = shape {
+      left: 484px,
+      top: 216px,
+      width: 208px,
+      height: 208px,
+      fill: colorTokens.stickers.cobalt,
+      type: .ellipse
+    }
+
+    stationScreen = frame {
+      left: 320px,
+      top: 151px,
+      width: 143px,
+      height: 31px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.mint,
+      border: {color: colorTokens.stickers.ink, width: 4px},
+      corner-radius: 6px,
+      children: stationScreenText,
+
+      stationScreenText = text {
+        fill: colorTokens.stickers.ink,
+        contents: "WWOZ 90.7",
+        font-size: 15,
+        font-family: "Bricolage Grotesque",
+        font-style: "Bold"
+      }
+    }
+
+    boomboxDrawing = asset {
+      left: 0px,
+      top: 0px,
+      width: 780px,
+      height: 494px,
+      fill: colorTokens.stickers.ink,
+      contents: boomboxLines
+    }
+
+    slotSticker = frame {
+      left: 309px,
+      top: 228px,
+      width: 162px,
+      height: 162px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.ink,
+      border: {color: colorTokens.stickers.paper, width: 5px},
+      corner-radius: 81px,
+      children: slotStickerLabel,
+
+      slotStickerLabel = text {
+        fill: colorTokens.stickers.bus-yellow,
+        contents: "blues",
+        font-size: 30,
+        font-family: "Bagel Fat One"
+      }
+    }
+  }
+
+  spinHint = frame {
+    left: 1070px,
+    top: 560px,
+    layout: {stack: {item-gap: 6px}},
+    children: [spinHintArrow, spinHintText],
+
+    spinHintArrow = asset {
+      width: 60px,
+      height: 30px,
+      fill: colorTokens.stickers.ink,
+      contents: arrowBack
+    }
+
+    spinHintText = text {
+      fill: colorTokens.stickers.ink,
+      contents: "drag to spin it",
+      font-size: 13,
+      font-family: "Bricolage Grotesque",
+      font-style: "Regular"
+    }
+  }
+
+  controls = frame {
+    left: 0px,
+    top: 630px,
+    width: 1440px,
+    layout: {
+      stack: {justify-content: .center, align-items: .center, item-gap: 14px}
+    },
+    children: [
+      genreCount,
+      genreName,
+      previousButton,
+      playButton,
+      nextButton,
+      songLine
+    ],
+
+    genreCount = text {
+      fill: colorTokens.stickers.ink,
+      contents: "03 / 05",
+      font-size: 13,
+      font-family: "Bricolage Grotesque",
+      font-style: "Regular"
+    }
+
+    genreName = text {
+      fill: colorTokens.stickers.ink,
+      contents: "blues",
+      font-size: 34,
+      font-family: "Bagel Fat One"
+    }
+
+    previousButton = frame {
+      width: 40px,
+      height: 40px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.paper,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 20px,
+      children: previousGlyph,
+
+      previousGlyph = asset {
+        width: 14px,
+        height: 14px,
+        fill: colorTokens.stickers.ink,
+        contents: previousIcon
+      }
+    }
+
+    playButton = frame {
+      width: 56px,
+      height: 56px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.ink,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.stickers.bubblegum,
+          offset: point(3px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 28px,
+      children: playGlyph,
+
+      playGlyph = asset {
+        width: 22px,
+        height: 22px,
+        fill: colorTokens.stickers.bus-yellow,
+        contents: playIcon
+      }
+    }
+
+    nextButton = frame {
+      width: 40px,
+      height: 40px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: colorTokens.stickers.paper,
+      border: {color: colorTokens.stickers.ink, width: 2px},
+      corner-radius: 20px,
+      children: nextGlyph,
+
+      nextGlyph = asset {
+        width: 14px,
+        height: 14px,
+        fill: colorTokens.stickers.ink,
+        contents: nextIcon
+      }
+    }
+
+    songLine = text {
+      fill: colorTokens.stickers.ink,
+      contents: "Dr. John, Right Place Wrong Time",
+      font-size: 13,
+      font-family: "Bricolage Grotesque",
+      font-style: "Regular"
+    }
+  }
+
+  stickerRow = frame {
+    left: 0px,
+    top: 724px,
+    width: 1440px,
+    layout: {stack: {justify-content: .center, item-gap: 22px}},
+    children: [countryPick, gospelPick, bluesPick, fusionPick, afrobeatsPick],
+
+    countryPick = frame {
+      width: 96px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [countryPickSticker, countryPickLabel],
+
+      countryPickSticker = frame {
+        width: 76px,
+        height: 76px,
+        transform: [0.99, 0.139, 0, -0.139, 0.99, 0],
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.stickers.tangerine,
+        border: {color: colorTokens.stickers.ink, width: 3px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.stickers.ink,
+            offset: point(3px, 4px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 38px,
+        children: countryPickStickerText,
+
+        countryPickStickerText = frame {
+          width: 22px,
+          height: 22px,
+          fill: colorTokens.stickers.paper,
+          border: {color: colorTokens.stickers.ink, width: 3px},
+          corner-radius: 11px
+        }
+      }
+
+      countryPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "country",
+        font-size: 14,
+        font-family: "Bricolage Grotesque",
+        font-style: "Regular"
+      }
+    }
+
+    gospelPick = frame {
+      width: 96px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [gospelPickSticker, gospelPickLabel],
+
+      gospelPickSticker = frame {
+        width: 76px,
+        height: 76px,
+        transform: [0.995, -0.105, 0, 0.105, 0.995, 0],
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.stickers.paper,
+        border: {color: colorTokens.stickers.ink, width: 3px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.stickers.ink,
+            offset: point(3px, 4px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 38px,
+        children: gospelPickStickerText,
+
+        gospelPickStickerText = frame {
+          width: 22px,
+          height: 22px,
+          fill: colorTokens.stickers.paper,
+          border: {color: colorTokens.stickers.ink, width: 3px},
+          corner-radius: 11px
+        }
+      }
+
+      gospelPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "gospel",
+        font-size: 14,
+        font-family: "Bricolage Grotesque",
+        font-style: "Regular"
+      }
+    }
+
+    bluesPick = frame {
+      width: 96px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [bluesPickGap, bluesPickLabel],
+
+      bluesPickGap = frame {
+        width: 76px,
+        height: 76px,
+        border: {color: colorTokens.stickers.ink, width: 2px, dash: [6px, 5px]},
+        corner-radius: 38px
+      }
+
+      bluesPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "blues",
+        font-size: 14,
+        font-family: "Bricolage Grotesque",
+        font-style: "SemiBold",
+        underline: .single
+      }
+    }
+
+    fusionPick = frame {
+      width: 96px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [fusionPickSticker, fusionPickLabel],
+
+      fusionPickSticker = frame {
+        width: 76px,
+        height: 76px,
+        transform: [0.996, 0.087, 0, -0.087, 0.996, 0],
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.stickers.mint,
+        border: {color: colorTokens.stickers.ink, width: 3px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.stickers.ink,
+            offset: point(3px, 4px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 38px,
+        children: fusionPickStickerText,
+
+        fusionPickStickerText = frame {
+          width: 22px,
+          height: 22px,
+          fill: colorTokens.stickers.paper,
+          border: {color: colorTokens.stickers.ink, width: 3px},
+          corner-radius: 11px
+        }
+      }
+
+      fusionPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "fusion",
+        font-size: 14,
+        font-family: "Bricolage Grotesque",
+        font-style: "Regular"
+      }
+    }
+
+    afrobeatsPick = frame {
+      width: 96px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [afrobeatsPickSticker, afrobeatsPickLabel],
+
+      afrobeatsPickSticker = frame {
+        width: 76px,
+        height: 76px,
+        transform: [0.988, -0.156, 0, 0.156, 0.988, 0],
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: colorTokens.stickers.cobalt,
+        border: {color: colorTokens.stickers.ink, width: 3px},
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.stickers.ink,
+            offset: point(3px, 4px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 38px,
+        children: afrobeatsPickStickerText,
+
+        afrobeatsPickStickerText = frame {
+          width: 22px,
+          height: 22px,
+          fill: colorTokens.stickers.paper,
+          border: {color: colorTokens.stickers.ink, width: 3px},
+          corner-radius: 11px
+        }
+      }
+
+      afrobeatsPickLabel = text {
+        fill: colorTokens.stickers.ink,
+        contents: "afrobeats",
+        font-size: 14,
+        font-family: "Bricolage Grotesque",
+        font-style: "Regular"
+      }
+    }
+  }
+}
+
+stickersQuietCream = frame : stickersQuietScreen {
+  doc: "The same page on cream paper, closer to a drawing on a sheet.",
+  top: 1300px,
+  fill[0].color: colorTokens.stickers.cream
+}
