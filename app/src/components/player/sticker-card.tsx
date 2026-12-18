@@ -13,7 +13,7 @@ export function StickerCard({ tilt, label, children, className = "" }: StickerCa
     <section
       aria-label={label}
       aria-live="polite"
-      className={`beat-lift flex min-h-24 flex-col justify-center gap-0.5 rounded-card border-3 border-ink bg-paper px-3 py-2 shadow-card md:gap-1 md:min-h-32 md:px-6 md:py-5 ${rotate} ${className}`}
+      className={`beat-lift relative flex min-h-24 flex-col justify-center gap-0.5 rounded-card border-3 border-ink bg-paper px-3 py-2 shadow-card md:gap-1 md:min-h-32 md:px-6 md:py-5 ${rotate} ${className}`}
     >
       {children}
     </section>

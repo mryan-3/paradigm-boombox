@@ -46,6 +46,7 @@ export function createBoomboxScene(container: HTMLElement) {
 
   const state = { colourTarget: 0, playing: false, level: 0, kick: 0 };
   let pulseSource: (() => Pulse) | null = null;
+  let heartPressedAt = -Infinity;
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = container;
@@ -83,6 +84,9 @@ export function createBoomboxScene(container: HTMLElement) {
     const playKey = boombox.keys.play;
     const keyTarget = KEY_REST_Y - (state.playing ? 0.07 : 0);
     playKey.position.y += (keyTarget - playKey.position.y) * Math.min(1, delta * 18);
+    const heartKey = boombox.keys.favourite;
+    const heartTarget = KEY_REST_Y - (time - heartPressedAt < 0.22 ? 0.07 : 0);
+    heartKey.position.y += (heartTarget - heartKey.position.y) * Math.min(1, delta * 18);
     boombox.antenna.rotation.z = -0.88 + (reducedMotion ? 0 : Math.sin(time * 1.3) * 0.03 + state.kick * 0.06);
     spin.update(delta);
     renderer.render(scene, camera);
@@ -103,6 +107,9 @@ export function createBoomboxScene(container: HTMLElement) {
       dial = next;
       boombox.drawDial(dial);
       boombox.tuningKnob.rotation.y = -((dial.needle - 88) / 20) * Math.PI * 3;
+    },
+    pressHeart() {
+      heartPressedAt = clock.elapsedTime;
     },
     setPulseSource(source: (() => Pulse) | null) {
       pulseSource = source;

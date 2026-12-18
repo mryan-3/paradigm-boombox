@@ -71,3 +71,11 @@ export function Starburst({ className }: IconProps) {
     </svg>
   );
 }
+
+export function HeartIcon({ className }: IconProps) {
+  return (
+    <svg {...svg("0 0 24 24", className)} strokeWidth="2" strokeLinejoin="round">
+      <path className="fill-bubblegum stroke-ink" d="M12 20.5c-5-3.4-8.5-6.6-8.5-10.6 0-2.6 2-4.6 4.5-4.6 1.7 0 3.1.9 4 2.3.9-1.4 2.3-2.3 4-2.3 2.5 0 4.5 2 4.5 4.6 0 4-3.5 7.2-8.5 10.6Z" />
+    </svg>
+  );
+}

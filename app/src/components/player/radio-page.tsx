@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import BoomboxCanvas from "@/components/boombox/boombox-canvas";
 import { GenreStickers } from "./genre-stickers";
 import { CurlArrow } from "./icons";
@@ -19,6 +19,7 @@ export function RadioPage() {
   const { station, dial, needle, signal } = tuner;
   const radio = useReceiver({ stationId: signal.station?.id ?? null, strength: signal.strength }, tuner.playing, tuner.soundOn);
   const pageRef = useRef<HTMLElement>(null);
+  const [heartPresses, setHeartPresses] = useState(0);
   useBeatStyle(pageRef, radio.pulse, tuner.playing);
   const song = useNowPlaying(station?.id ?? null, tuner.playing && radio.status === "playing");
 
@@ -34,6 +35,7 @@ export function RadioPage() {
               colourIn={signal.strength}
               playing={tuner.playing}
               pulse={radio.pulse}
+              heartPresses={heartPresses}
               dial={tuner.dialState}
             />
             <p className="pointer-events-none absolute right-0 -bottom-2 hidden items-center gap-2 text-sm md:flex">
@@ -46,7 +48,7 @@ export function RadioPage() {
             <p className="text-xs md:text-sm">slide along the dial to tune</p>
           </div>
         </div>
-        <NowPlayingCard station={station} song={song} status={radio.status} className="md:col-start-1 md:row-start-1" />
+        <NowPlayingCard station={station} song={song} status={radio.status} onSave={() => setHeartPresses((n) => n + 1)} className="md:col-start-1 md:row-start-1" />
         <WhereCard station={station} dial={dial} needle={needle} className="md:col-start-3 md:row-start-1" />
       </div>
 

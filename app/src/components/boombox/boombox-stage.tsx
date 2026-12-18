@@ -11,10 +11,11 @@ export type BoomboxStageProps = {
   playing: boolean;
   dial: DialState;
   pulse?: () => Pulse;
+  heartPresses?: number;
   className?: string;
 };
 
-export default function BoomboxStage({ colourIn, playing, dial, pulse, className }: BoomboxStageProps) {
+export default function BoomboxStage({ colourIn, playing, dial, pulse, heartPresses = 0, className }: BoomboxStageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<BoomboxScene | null>(null);
 
@@ -33,6 +34,9 @@ export default function BoomboxStage({ colourIn, playing, dial, pulse, className
   useEffect(() => sceneRef.current?.setPlaying(playing), [playing]);
   useEffect(() => sceneRef.current?.setDial(dial), [dial]);
   useEffect(() => sceneRef.current?.setPulseSource(pulse ?? null), [pulse]);
+  useEffect(() => {
+    if (heartPresses > 0) sceneRef.current?.pressHeart();
+  }, [heartPresses]);
 
   return <div ref={containerRef} className={className} />;
 }
