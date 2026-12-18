@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Colours from the Elyx design (tokens/sticker-colors.elyx). */
+:root {
+  --bus-yellow: #ffd600;
+  --ink: #111111;
+  --bubblegum: #ff66c8;
+  --cobalt: #2340ff;
+  --tangerine: #ff5a1f;
+  --mint: #3ddc97;
+  --paper: #fffdf6;
+}
+
+@theme inline {
+  --color-bus-yellow: var(--bus-yellow);
+  --color-ink: var(--ink);
+  --color-bubblegum: var(--bubblegum);
+  --color-cobalt: var(--cobalt);
+  --color-tangerine: var(--tangerine);
+  --color-mint: var(--mint);
+  --color-paper: var(--paper);
+  --font-display: var(--font-bagel);
+  --font-sans: var(--font-bricolage);
+  --radius-card: 20px;
+  --shadow-sticker: 3px 4px 0 var(--bubblegum);
+}
+
+body {
+  background: var(--bus-yellow);
+  color: var(--ink);
+}
