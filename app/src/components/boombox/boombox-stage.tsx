@@ -3,18 +3,18 @@
 import { useEffect, useRef } from "react";
 import { createBoomboxScene, type BoomboxScene } from "@/lib/boombox/create-scene";
 import type { DialState } from "@/lib/boombox/label-textures";
+import type { Pulse } from "@/lib/radio/beat";
 
 export type BoomboxStageProps = {
   // 0 is a pencil sketch, 1 is full colour. The boombox eases between them.
   colourIn: number;
   playing: boolean;
-  genre: string;
   dial: DialState;
-  level?: () => number;
+  pulse?: () => Pulse;
   className?: string;
 };
 
-export default function BoomboxStage({ colourIn, playing, genre, dial, level, className }: BoomboxStageProps) {
+export default function BoomboxStage({ colourIn, playing, dial, pulse, className }: BoomboxStageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<BoomboxScene | null>(null);
 
@@ -31,9 +31,8 @@ export default function BoomboxStage({ colourIn, playing, genre, dial, level, cl
 
   useEffect(() => sceneRef.current?.setColourIn(colourIn), [colourIn]);
   useEffect(() => sceneRef.current?.setPlaying(playing), [playing]);
-  useEffect(() => sceneRef.current?.setGenre(genre), [genre]);
   useEffect(() => sceneRef.current?.setDial(dial), [dial]);
-  useEffect(() => sceneRef.current?.setLevelSource(level ?? null), [level]);
+  useEffect(() => sceneRef.current?.setPulseSource(pulse ?? null), [pulse]);
 
   return <div ref={containerRef} className={className} />;
 }

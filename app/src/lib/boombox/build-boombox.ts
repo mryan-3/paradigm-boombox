@@ -33,6 +33,7 @@ export function buildBoombox(kit: DoodleKit, fonts: PanelFonts) {
     root,
     disc: panel.disc,
     cones: speakers.cones,
+    speakers: speakers.speakers,
     antenna: top.antenna,
     keys: keys.keys,
     light: caseParts.light,

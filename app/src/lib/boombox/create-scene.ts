@@ -1,6 +1,7 @@
 import { Clock, Mesh, PerspectiveCamera, Scene, ShaderMaterial, WebGLRenderer } from "three";
 import { buildBoombox } from "./build-boombox";
 import { createDoodleKit } from "./doodle-kit";
+import type { Pulse } from "../radio/beat";
 import type { DialState } from "./label-textures";
 import { palette } from "./palette";
 import { KEY_REST_Y } from "./parts/top-keys";
@@ -36,16 +37,15 @@ export function createBoomboxScene(container: HTMLElement) {
   const spin = attachSpinControl(renderer.domElement, boombox.root, REST_YAW);
 
   let dial: DialState = { stations: [], needle: 90.7 };
-  let genre = "";
   const redrawLabels = () => {
     boombox.drawDial(dial);
-    boombox.drawDisc(genre);
+    boombox.drawDisc();
   };
   redrawLabels();
-  document.fonts.load(`110px ${fonts.display}`).then(redrawLabels, () => undefined);
+  document.fonts.load(`700 30px ${fonts.body}`).then(redrawLabels, () => undefined);
 
-  const state = { colourTarget: 0, playing: false, level: 0 };
-  let levelSource: (() => number) | null = null;
+  const state = { colourTarget: 0, playing: false, level: 0, kick: 0 };
+  let pulseSource: (() => Pulse) | null = null;
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = container;
@@ -72,19 +72,18 @@ export function createBoomboxScene(container: HTMLElement) {
     const colour = kit.shared.uColourIn;
     colour.value += Math.sign(state.colourTarget - colour.value) * Math.min(Math.abs(state.colourTarget - colour.value), delta * 0.9);
     if (!reducedMotion) kit.shared.uSeed.value = (Math.floor(time / 0.14) % 6) * 1.7;
-    if (state.playing) {
-      boombox.disc.rotation.z -= delta * (reducedMotion ? 0.6 : 2.6);
-      const heard = levelSource ? Math.min(1, levelSource() * 1.6) : Math.max(0, Math.sin(time * 9.4)) * 0.6;
-      state.level += (heard - state.level) * Math.min(1, delta * (heard > state.level ? 30 : 8));
-      const beat = reducedMotion ? 0 : state.level * 0.14;
-      boombox.cones.forEach((cone) => (cone.position.z = beat));
-    } else {
-      boombox.cones.forEach((cone) => (cone.position.z *= 0.85));
-    }
+    if (state.playing) boombox.disc.rotation.z -= delta * (reducedMotion ? 0.6 : 2.6);
+    const heard = state.playing && pulseSource && !reducedMotion ? pulseSource() : { level: 0, kick: 0 };
+    state.level += (Math.min(1, heard.level * 1.6) - state.level) * Math.min(1, delta * 14);
+    state.kick = heard.kick;
+    // The boom: cones punch out and the speakers swell on each kick, the whole boombox swells a touch.
+    boombox.cones.forEach((cone) => (cone.position.z = state.level * 0.07 + state.kick * 0.2));
+    boombox.speakers.forEach((speaker) => speaker.scale.setScalar(1 + state.kick * 0.07));
+    boombox.root.scale.set(1 + state.kick * 0.012, 1 + state.kick * 0.02, 1 + state.kick * 0.012);
     const playKey = boombox.keys.play;
     const keyTarget = KEY_REST_Y - (state.playing ? 0.07 : 0);
     playKey.position.y += (keyTarget - playKey.position.y) * Math.min(1, delta * 18);
-    boombox.antenna.rotation.z = -0.88 + (reducedMotion ? 0 : Math.sin(time * 1.3) * 0.03);
+    boombox.antenna.rotation.z = -0.88 + (reducedMotion ? 0 : Math.sin(time * 1.3) * 0.03 + state.kick * 0.06);
     spin.update(delta);
     renderer.render(scene, camera);
   }
@@ -105,10 +104,9 @@ export function createBoomboxScene(container: HTMLElement) {
       boombox.drawDial(dial);
       boombox.tuningKnob.rotation.y = -((dial.needle - 88) / 20) * Math.PI * 3;
     },
-    setLevelSource(source: (() => number) | null) {
-      levelSource = source;
+    setPulseSource(source: (() => Pulse) | null) {
+      pulseSource = source;
     },
-    setGenre(next: string) { genre = next; boombox.drawDisc(genre); },
     dispose() {
       cancelAnimationFrame(frame);
       observer.disconnect();

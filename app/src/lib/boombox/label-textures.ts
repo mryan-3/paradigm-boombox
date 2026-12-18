@@ -49,21 +49,28 @@ export function createDialTexture(bodyFont: string) {
   return { texture, draw };
 }
 
-/** The genre sticker in the disc slot: a black disc with the genre written in yellow. */
-export function createDiscTexture(displayFont: string) {
+// The record in the disc slot: grooves, a yellow label and an orange stripe, so you can see it spin.
+export function createDiscTexture(bodyFont: string) {
   const { texture, ctx } = canvasTexture(512, 512);
 
-  function draw(genre: string) {
+  function draw() {
     ctx.clearRect(0, 0, 512, 512);
     ctx.fillStyle = hex.busYellow;
-    ctx.font = `96px ${displayFont}`;
+    ctx.beginPath();
+    ctx.arc(256, 256, 120, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = hex.tangerine;
+    ctx.beginPath();
+    ctx.moveTo(256, 256);
+    ctx.arc(256, 256, 120, -0.5, 0.5);
+    ctx.fill();
+    ctx.fillStyle = hex.ink;
+    ctx.font = `700 30px ${bodyFont}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(genre, 256, 150, 330);
-    ctx.font = `600 30px sans-serif`;
-    ctx.fillText("side A", 256, 372);
+    ctx.fillText("side A", 230, 186);
     ctx.strokeStyle = hex.paper;
-    for (const [radius, width] of [[236, 6], [200, 2], [96, 3]]) {
+    for (const [radius, width] of [[236, 6], [214, 1.5], [190, 1.5], [166, 1.5], [142, 3]]) {
       ctx.lineWidth = width;
       ctx.beginPath();
       ctx.arc(256, 256, radius, 0, Math.PI * 2);

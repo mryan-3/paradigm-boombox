@@ -25,7 +25,7 @@ export function buildFrontPanel(kit: DoodleKit, fonts: PanelFonts) {
   addScrews(kit, slotScrews, ring(4, 0.7, Math.PI / 4), 0);
   group.add(slotScrews);
 
-  const discLabel = createDiscTexture(fonts.display);
+  const discLabel = createDiscTexture(fonts.body);
   const disc = new Group();
   disc.position.set(0, -0.1, FRONT_Z + 0.06);
   const discBody = kit.part(new CylinderGeometry(0.54, 0.54, 0.04, 48), palette.ink, { line: 0.015 });

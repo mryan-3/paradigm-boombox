@@ -17,7 +17,7 @@ export function buildSpeakers(kit: DoodleKit) {
   const ridgeGeometry = new TorusGeometry(0.45, 0.012, 6, 40);
   const capGeometry = new SphereGeometry(0.15, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2);
 
-  const cones = [-SPEAKER_X, SPEAKER_X].map((x) => {
+  const speakers = [-SPEAKER_X, SPEAKER_X].map((x) => {
     const speaker = new Group();
     speaker.position.set(x, SPEAKER_Y, FRONT_Z);
 
@@ -45,8 +45,8 @@ export function buildSpeakers(kit: DoodleKit) {
 
     speaker.add(bezel, rim, innerRing, cone);
     group.add(speaker);
-    return cone;
+    return { speaker, cone };
   });
 
-  return { group, cones };
+  return { group, speakers: speakers.map((s) => s.speaker), cones: speakers.map((s) => s.cone) };
 }

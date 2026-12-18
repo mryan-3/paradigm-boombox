@@ -1,3 +1,4 @@
+import { createBeatDetector, type Pulse } from "./beat";
 import { createStatic } from "./static-noise";
 
 export type ReceiverStatus = "idle" | "tuning" | "playing" | "off-air";
@@ -19,8 +20,8 @@ export function createReceiver(onStatus: (status: ReceiverStatus) => void) {
   const staticGain = ctx.createGain();
   const analyser = ctx.createAnalyser();
   const master = ctx.createGain();
-  analyser.fftSize = 256;
-  analyser.smoothingTimeConstant = 0.6;
+  analyser.fftSize = 1024;
+  analyser.smoothingTimeConstant = 0.5;
   ctx.createMediaElementSource(audio).connect(stationGain).connect(analyser);
   createStatic(ctx).connect(staticGain).connect(analyser);
   analyser.connect(master).connect(ctx.destination);
@@ -28,6 +29,15 @@ export function createReceiver(onStatus: (status: ReceiverStatus) => void) {
   stationGain.gain.value = 0;
 
   const bins = new Uint8Array(analyser.frequencyBinCount);
+  const beat = createBeatDetector();
+  const silent: Pulse = { level: 0, kick: 0 };
+  let pulse = silent;
+  let readAt = 0;
+  const band = (from: number, to: number) => {
+    let sum = 0;
+    for (let i = from; i <= to; i++) sum += bins[i];
+    return sum / ((to - from + 1) * 255);
+  };
   let playing = false;
   let wanted: string | null = null;
   let strength = 0;
@@ -101,14 +111,18 @@ export function createReceiver(onStatus: (status: ReceiverStatus) => void) {
     setMuted(muted: boolean) {
       ramp(master, muted ? 0 : 1);
     },
-    level() {
-      // Chrome stops refreshing an analyser once its input goes silent, so a paused radio would
-      // keep reporting its last loud moment.
-      if (!playing) return 0;
+    // Both the speakers and the page ask every frame, so it's read once per frame and shared.
+    // Chrome stops refreshing an analyser once its input goes silent, so a paused radio would
+    // keep reporting its last loud moment.
+    pulse(): Pulse {
+      if (!playing) return silent;
+      const now = performance.now();
+      if (now - readAt < 8) return pulse;
+      readAt = now;
       analyser.getByteFrequencyData(bins);
-      let sum = 0;
-      for (let i = 1; i < 24; i++) sum += bins[i];
-      return sum / (23 * 255);
+      const binHz = ctx.sampleRate / analyser.fftSize;
+      const bass = band(1, Math.max(2, Math.round(140 / binHz)));
+      return (pulse = beat(bass, band(1, Math.round(4000 / binHz)), now));
     },
     dispose() {
       clearTimeout(timer);

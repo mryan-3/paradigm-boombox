@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { Pulse } from "@/lib/radio/beat";
 import { createReceiver, type Receiver, type ReceiverStatus } from "@/lib/radio/receiver";
 
 type Signal = { stationId: string | null; strength: number };
@@ -28,6 +29,6 @@ export function useReceiver(signal: Signal, playing: boolean, soundOn: boolean) 
   useEffect(() => receiver.current?.setMuted(!soundOn), [soundOn]);
   useEffect(() => () => receiver.current?.dispose(), []);
 
-  const level = useCallback(() => receiver.current?.level() ?? 0, []);
-  return { status: playing ? status : "idle", level };
+  const pulse = useCallback((): Pulse => receiver.current?.pulse() ?? { level: 0, kick: 0 }, []);
+  return { status: playing ? status : "idle", pulse };
 }

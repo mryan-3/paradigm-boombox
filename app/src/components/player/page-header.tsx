@@ -16,8 +16,8 @@ export function PageHeader({ soundOn, onSoundOnChange }: PageHeaderProps) {
         <SoundToggle soundOn={soundOn} onSoundOnChange={onSoundOnChange} />
       </div>
       <div className="relative">
-        <h1 className="font-display text-6xl tracking-tight md:text-8xl">turn it up!</h1>
-        <Starburst className="absolute -top-6 -right-18 hidden size-16 -rotate-12 text-bubblegum md:block" />
+        <h1 className="beat-pop font-display text-6xl tracking-tight md:text-8xl">turn it up!</h1>
+        <Starburst className="absolute -top-6 -right-18 beat-twist hidden size-16 text-bubblegum md:block" />
       </div>
     </header>
   );

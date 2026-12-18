@@ -31,3 +31,17 @@ body {
   background: var(--bus-yellow);
   color: var(--ink);
 }
+
+/* Small moves on each kick drum. --beat (0 to 1) comes from use-beat-style.ts. */
+@utility beat-pop {
+  scale: calc(1 + var(--beat, 0) * 0.03);
+}
+
+@utility beat-twist {
+  rotate: calc(-12deg + var(--beat, 0) * 24deg);
+  scale: calc(1 + var(--beat, 0) * 0.18);
+}
+
+@utility beat-lift {
+  translate: 0 calc(var(--beat, 0) * -4px);
+}
