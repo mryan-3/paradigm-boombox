@@ -4,7 +4,7 @@ import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { GENRES, type Genre } from "@/lib/radio/stations";
 
 const DISC: Record<Genre, string> = {
-  country: "bg-tangerine",
+  smooth: "bg-tangerine",
   gospel: "bg-paper",
   blues: "bg-ink",
   fusion: "bg-mint",

@@ -21,8 +21,8 @@ test("real FM stations keep their frequency", () => {
 });
 
 test("online-only stations get the same spot every time", () => {
-  const country = STATIONS.filter((s) => s.genre === "country");
-  assert.deepEqual(layoutDial(country).map((s) => s.mhz), layoutDial([...country]).map((s) => s.mhz));
+  const smooth = STATIONS.filter((s) => s.genre === "smooth");
+  assert.deepEqual(layoutDial(smooth).map((s) => s.mhz), layoutDial([...smooth]).map((s) => s.mhz));
 });
 
 test("between stations is static, and letting go nearby snaps on", () => {

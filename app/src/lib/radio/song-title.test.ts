@@ -23,7 +23,11 @@ test("drops station announcements instead of showing them as songs", () => {
   assert.equal(read("advert break"), null);
 });
 
+test("keeps songs on one-artist stations and songs named like the station", () => {
+  assert.deepEqual(read("Sade - Every Word", "Sade Radio"), { artist: "Sade", title: "Every Word" });
+  assert.deepEqual(read("Sade - Paradise", "Radio Paradise Mellow"), { artist: "Sade", title: "Paradise" });
+});
+
 test("keeps songs that only share part of a word with the station", () => {
   assert.deepEqual(read("Tatsuro Yamashita - Someone", "City Pop One"), { artist: "Tatsuro Yamashita", title: "Someone" });
-  assert.deepEqual(read("AC/DC - Highway to Hell", "181.FM Highway 181"), { artist: "AC/DC", title: "Highway to Hell" });
 });

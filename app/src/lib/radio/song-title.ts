@@ -42,10 +42,13 @@ export function cleanStreamTitle(raw: string | null | undefined): string | null 
   return text;
 }
 
-const GENERIC = new Set(["radio", "fm", "am", "the", "181.fm", "gospel", "country", "blues", "jazz", "afrobeat", "afrobeats", "pop", "city", "highway"]);
+// Stations sometimes send just their genre as the title, like "COSMO - Afrobeats".
+const GENRE_TITLES = new Set(["afrobeat", "afrobeats", "gospel", "smooth jazz", "jazz", "soul"]);
+const GENERIC = new Set(["radio", "fm", "am", "the", "181.fm", "gospel", "smooth", "blues", "jazz", "afrobeat", "afrobeats", "pop", "city", "exclusively", "paradise", "mellow"]);
 
-// The word that identifies a station, like "KSLO" or "Shonan". Songs that mention it are station
-// announcements ("The Home of Zydeco - KSLO", "Shonan Beach FM - offline"), not music.
+// The word that identifies a station, like "KSLO" or "Shonan". A title that mentions it is a station
+// announcement ("The Home of Zydeco - KSLO"), not a song. Only the title is checked, because a
+// one-artist station like "Sade Radio" names the artist on every song.
 function stationWord(stationName: string) {
   return stationName
     .toLowerCase()
@@ -60,6 +63,6 @@ export function splitSong(clean: string | null, stationName = ""): Song | null {
   const song = at === -1 ? { artist: null, title: text } : { artist: text.slice(0, at).trim() || null, title: text.slice(at + 3).trim() || text };
   const word = stationName && stationWord(stationName);
   const mentions = (part: string) => !!word && part.toLowerCase().split(/[^\p{L}\p{N}'.]+/u).includes(word);
-  const noise = [song.artist, song.title].some((part) => part && (mentions(part) || /^(live|offline|on air)$/i.test(part)));
+  const noise = mentions(song.title) || /^(live|offline|on air)$/i.test(song.title) || GENRE_TITLES.has(song.title.toLowerCase());
   return noise ? null : song;
 }

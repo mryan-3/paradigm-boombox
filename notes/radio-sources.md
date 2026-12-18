@@ -35,5 +35,12 @@ How paradigm-radio (`~/Documents/projects/work/learn-things/paradigm-radio`) get
   - WNCW and Ashiya Radio: same stations, new stream URLs. Gospel 108: new URL, and it's in Pennsylvania, not Georgia.
   - Praise 102.5 (404) became WFCA 107.9, French Camp, Mississippi.
   - All Blues Radio (refused) became KSLO 105.3, zydeco and blues from Opelousas, Louisiana.
-  - Classic Country 102 (404) became Country Classics 96.5, Idaho.
 - Some streams send the station's own name instead of a song ("The Home of Zydeco - KSLO"). `splitSong` drops those.
+
+## Smooth replaced country (December 2026)
+
+The country stations are gone. "smooth" took their sticker, built around Sade and John Mayer:
+
+- Exclusively Sade and Sade Radio (PCRadio) play only Sade. Exclusively Sade is where the radio starts.
+- Radio Paradise Mellow, The Peak 107.1 and WLGE The Lodge 106.9 are adult album alternative, the format that plays John Mayer. No John Mayer-only stream exists in Radio Browser.
+- WHUR 96.3 (Quiet Storm, Washington) and Jazz Crusader (smooth jazz and soul, Mallorca) fill out the dial. WHUR sends no song titles.

@@ -5,10 +5,10 @@ import { dialFor, signalAt, snapNeedle, stationAt, stepStation, type DialStation
 import type { Genre } from "@/lib/radio/stations";
 
 function homeStation(dial: DialStation[]) {
-  return dial.find((s) => s.frequency && s.mhz > 89) ?? dial[0];
+  return dial.find((s) => s.home) ?? dial.find((s) => s.frequency) ?? dial[0];
 }
 
-export function useTuner(startGenre: Genre = "blues") {
+export function useTuner(startGenre: Genre = "smooth") {
   const [genre, setGenreState] = useState<Genre>(startGenre);
   const [needle, setNeedle] = useState(() => homeStation(dialFor(startGenre)).mhz);
   const [playing, setPlaying] = useState(false);

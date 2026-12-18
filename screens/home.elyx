@@ -732,14 +732,14 @@ export homeScreen = frame {
     top: 742px,
     width: 1440px,
     layout: {stack: {justify-content: .center, item-gap: 22px}},
-    children: [countryPick, gospelPick, bluesPick, fusionPick, afrobeatsPick],
+    children: [smoothPick, gospelPick, bluesPick, fusionPick, afrobeatsPick],
 
-    countryPick = frame {
+    smoothPick = frame {
       width: 92px,
       layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
-      children: [countryPickSticker, countryPickLabel],
+      children: [smoothPickSticker, smoothPickLabel],
 
-      countryPickSticker = frame {
+      smoothPickSticker = frame {
         width: 72px,
         height: 72px,
         transform: [0.99, 0.139, 0, -0.139, 0.99, 0],
@@ -754,9 +754,9 @@ export homeScreen = frame {
           }
         },
         corner-radius: 36px,
-        children: countryPickHole,
+        children: smoothPickHole,
 
-        countryPickHole = frame {
+        smoothPickHole = frame {
           width: 20px,
           height: 20px,
           fill: colorTokens.stickers.paper,
@@ -765,9 +765,9 @@ export homeScreen = frame {
         }
       }
 
-      countryPickLabel = text {
+      smoothPickLabel = text {
         fill: colorTokens.stickers.ink,
-        contents: "country",
+        contents: "smooth",
         font-size: 14,
         font-family: "Bricolage Grotesque",
         font-style: "Regular"
