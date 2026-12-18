@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { dialFor, snapNeedle, stationAt, stepStation, type DialStation } from "@/lib/radio/dial";
+import { dialFor, signalAt, snapNeedle, stationAt, stepStation, type DialStation } from "@/lib/radio/dial";
 import type { Genre } from "@/lib/radio/stations";
 
 function homeStation(dial: DialStation[]) {
@@ -15,6 +15,7 @@ export function useTuner(startGenre: Genre = "blues") {
   const [soundOn, setSoundOn] = useState(true);
   const dial = dialFor(genre);
   const station = stationAt(dial, needle);
+  const signal = signalAt(dial, needle);
 
   const dialState = useMemo(() => ({ stations: dial.map((s) => s.mhz), needle }), [dial, needle]);
 
@@ -24,6 +25,7 @@ export function useTuner(startGenre: Genre = "blues") {
     dial,
     dialState,
     station,
+    signal,
     playing,
     soundOn,
     setSoundOn,

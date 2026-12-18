@@ -75,3 +75,16 @@ export function stepStation(dial: DialStation[], needle: number, direction: 1 | 
   if (direction === 1) return dial.find((s) => s.mhz > needle + 0.05) ?? dial[0];
   return [...dial].reverse().find((s) => s.mhz < needle - 0.05) ?? dial[dial.length - 1];
 }
+
+const CLEAR_WITHIN = 0.06;
+const SIGNAL_REACH = 0.4;
+
+// How well the needle picks up the nearest station: 1 right on it, fading to 0 by SIGNAL_REACH away.
+// In between you hear the station through the static, like a real dial.
+export function signalAt(dial: DialStation[], needle: number) {
+  const s = nearest(dial, needle);
+  if (!s) return { station: null, strength: 0 };
+  const off = Math.abs(s.mhz - needle);
+  const strength = Math.max(0, Math.min(1, 1 - (off - CLEAR_WITHIN) / (SIGNAL_REACH - CLEAR_WITHIN)));
+  return { station: strength > 0 ? s : null, strength: Math.round(strength * 100) / 100 };
+}

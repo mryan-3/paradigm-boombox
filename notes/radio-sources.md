@@ -27,3 +27,13 @@ How paradigm-radio (`~/Documents/projects/work/learn-things/paradigm-radio`) get
 
 - Both routes need a server, because of CORS and the http-on-https problem. The boombox needs the same two small routes, whatever framework it ends up using.
 - Speakers that pump to the beat need an analyser (Web Audio `AnalyserNode`) on the stream. That only works when the audio comes through our own proxy, because the browser won't let a page read the sound of a cross-origin stream.
+
+## In the boombox (December 2026)
+
+- `app/src/app/api/stream` and `app/src/app/api/now-playing` take a station `id`, not a URL, so they only ever fetch stations from `app/src/lib/radio/stations.ts`.
+- Six paradigm-radio streams were dead when checked, so they were swapped using Radio Browser:
+  - WNCW and Ashiya Radio: same stations, new stream URLs. Gospel 108: new URL, and it's in Pennsylvania, not Georgia.
+  - Praise 102.5 (404) became WFCA 107.9, French Camp, Mississippi.
+  - All Blues Radio (refused) became KSLO 105.3, zydeco and blues from Opelousas, Louisiana.
+  - Classic Country 102 (404) became Country Classics 96.5, Idaho.
+- Some streams send the station's own name instead of a song ("The Home of Zydeco - KSLO"). `splitSong` drops those.

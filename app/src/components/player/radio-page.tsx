@@ -7,12 +7,16 @@ import { NowPlayingCard } from "./now-playing-card";
 import { PageHeader } from "./page-header";
 import { TransportControls } from "./transport-controls";
 import { TuningDial } from "./tuning-dial";
+import { useNowPlaying } from "./use-now-playing";
+import { useReceiver } from "./use-receiver";
 import { useTuner } from "./use-tuner";
 import { WhereCard } from "./where-card";
 
 export function RadioPage() {
   const tuner = useTuner();
-  const { station, dial, needle } = tuner;
+  const { station, dial, needle, signal } = tuner;
+  const radio = useReceiver({ stationId: signal.station?.id ?? null, strength: signal.strength }, tuner.playing, tuner.soundOn);
+  const song = useNowPlaying(station?.id ?? null, tuner.playing && radio.status === "playing");
 
   return (
     <main className="mx-auto flex w-full max-w-360 flex-1 flex-col items-center gap-6 px-4 py-5 md:gap-5 md:px-10 md:py-6">
@@ -23,8 +27,9 @@ export function RadioPage() {
           <div className="relative -mx-4 self-stretch md:mx-0">
             <BoomboxCanvas
               className="aspect-16/10 w-full md:aspect-16/9"
-              colourIn={station ? 1 : 0}
-              playing={tuner.playing && station !== null}
+              colourIn={signal.strength}
+              playing={tuner.playing}
+              level={radio.level}
               genre={tuner.genre}
               dial={tuner.dialState}
             />
@@ -38,7 +43,7 @@ export function RadioPage() {
             <p className="text-sm">slide along the dial to tune</p>
           </div>
         </div>
-        <NowPlayingCard station={station} className="md:col-start-1 md:row-start-1" />
+        <NowPlayingCard station={station} song={song} status={radio.status} className="md:col-start-1 md:row-start-1" />
         <WhereCard station={station} dial={dial} needle={needle} className="md:col-start-3 md:row-start-1" />
       </div>
 

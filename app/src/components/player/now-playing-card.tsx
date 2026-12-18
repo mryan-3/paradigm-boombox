@@ -1,26 +1,40 @@
 import type { DialStation } from "@/lib/radio/dial";
+import type { ReceiverStatus } from "@/lib/radio/receiver";
+import type { Song } from "@/lib/radio/song-title";
 import { StickerCard } from "./sticker-card";
 
 type NowPlayingCardProps = {
   station: DialStation | null;
+  song: Song | null;
+  status: ReceiverStatus;
   className?: string;
 };
 
-export function NowPlayingCard({ station, className }: NowPlayingCardProps) {
+const big = "font-display text-xl leading-tight text-balance md:text-3xl";
+const small = "text-sm md:text-base";
+
+function aside(status: ReceiverStatus) {
+  if (status === "tuning") return "tuning in…";
+  if (status === "off-air") return "can't pick this one up right now";
+  return null;
+}
+
+export function NowPlayingCard({ station, song, status, className }: NowPlayingCardProps) {
+  if (!station) {
+    return (
+      <StickerCard tilt="left" label="Now playing" className={className}>
+        <p className={big}>kssshhhh…</p>
+        <p className={small}>just static</p>
+        <p className={small}>keep turning</p>
+      </StickerCard>
+    );
+  }
+  const on = `on ${station.name} ${station.mhz.toFixed(1)}`;
   return (
     <StickerCard tilt="left" label="Now playing" className={className}>
-      {station ? (
-        <>
-          <p className="font-display text-xl leading-tight text-balance md:text-3xl">{station.name}</p>
-          <p className="text-sm md:text-base">on {station.mhz.toFixed(1)}</p>
-        </>
-      ) : (
-        <>
-          <p className="font-display text-xl leading-tight md:text-3xl">kssshhhh…</p>
-          <p className="text-sm md:text-base">just static</p>
-          <p className="text-sm md:text-base">keep turning</p>
-        </>
-      )}
+      <p className={`${big} line-clamp-3`}>{song?.title ?? station.name}</p>
+      {song?.artist && <p className={`${small} line-clamp-2 font-semibold`}>{song.artist}</p>}
+      <p className={small}>{aside(status) ?? (song ? on : `on ${station.mhz.toFixed(1)}`)}</p>
     </StickerCard>
   );
 }

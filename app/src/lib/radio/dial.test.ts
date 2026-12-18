@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DIAL_HIGH, DIAL_LOW, dialFor, layoutDial, neighbours, snapNeedle, stationAt, stepStation } from "./dial";
+import { DIAL_HIGH, DIAL_LOW, dialFor, layoutDial, neighbours, signalAt, snapNeedle, stationAt, stepStation } from "./dial";
 import { GENRES, STATIONS } from "./stations";
 
 test("every station lands on the dial, at least 0.2 apart", () => {
@@ -29,7 +29,7 @@ test("between stations is static, and letting go nearby snaps on", () => {
   const blues = dialFor("blues");
   assert.equal(stationAt(blues, 90.7)?.name, "WWOZ");
   assert.equal(stationAt(blues, 92.6), null);
-  assert.equal(snapNeedle(blues, 94.2), 94.5);
+  assert.equal(snapNeedle(blues, 96.2), 96.5);
   assert.equal(snapNeedle(blues, 97.3), 97.3);
 });
 
@@ -38,11 +38,20 @@ test("next and previous wrap around the dial", () => {
   const last = blues[blues.length - 1];
   assert.equal(stepStation(blues, last.mhz, 1).mhz, blues[0].mhz);
   assert.equal(stepStation(blues, blues[0].mhz, -1).mhz, last.mhz);
-  assert.equal(stepStation(blues, 92.6, 1).mhz, 94.5);
+  assert.equal(stepStation(blues, 92.6, 1).mhz, 96.5);
 });
 
 test("the static card names the stations either side", () => {
   const { below, above } = neighbours(dialFor("blues"), 92.6);
   assert.equal(below?.city, "Chicago");
   assert.equal(above?.city, "Baton Rouge");
+});
+
+test("the signal fades out as the needle moves off a station", () => {
+  const blues = dialFor("blues");
+  assert.deepEqual(signalAt(blues, 105.3), { station: blues.find((s) => s.name === "KSLO"), strength: 1 });
+  const near = signalAt(blues, 105.5);
+  assert.equal(near.station?.name, "KSLO");
+  assert.ok(near.strength > 0.3 && near.strength < 0.7, `got ${near.strength}`);
+  assert.deepEqual(signalAt(blues, 100), { station: null, strength: 0 });
 });

@@ -44,7 +44,8 @@ export function createBoomboxScene(container: HTMLElement) {
   redrawLabels();
   document.fonts.load(`110px ${fonts.display}`).then(redrawLabels, () => undefined);
 
-  const state = { colourTarget: 0, playing: false };
+  const state = { colourTarget: 0, playing: false, level: 0 };
+  let levelSource: (() => number) | null = null;
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = container;
@@ -73,8 +74,12 @@ export function createBoomboxScene(container: HTMLElement) {
     if (!reducedMotion) kit.shared.uSeed.value = (Math.floor(time / 0.14) % 6) * 1.7;
     if (state.playing) {
       boombox.disc.rotation.z -= delta * (reducedMotion ? 0.6 : 2.6);
-      const beat = reducedMotion ? 0 : Math.max(0, Math.sin(time * 9.4)) * 0.08;
+      const heard = levelSource ? Math.min(1, levelSource() * 1.6) : Math.max(0, Math.sin(time * 9.4)) * 0.6;
+      state.level += (heard - state.level) * Math.min(1, delta * (heard > state.level ? 30 : 8));
+      const beat = reducedMotion ? 0 : state.level * 0.14;
       boombox.cones.forEach((cone) => (cone.position.z = beat));
+    } else {
+      boombox.cones.forEach((cone) => (cone.position.z *= 0.85));
     }
     const playKey = boombox.keys.play;
     const keyTarget = KEY_REST_Y - (state.playing ? 0.07 : 0);
@@ -99,6 +104,9 @@ export function createBoomboxScene(container: HTMLElement) {
       dial = next;
       boombox.drawDial(dial);
       boombox.tuningKnob.rotation.y = -((dial.needle - 88) / 20) * Math.PI * 3;
+    },
+    setLevelSource(source: (() => number) | null) {
+      levelSource = source;
     },
     setGenre(next: string) { genre = next; boombox.drawDisc(genre); },
     dispose() {
