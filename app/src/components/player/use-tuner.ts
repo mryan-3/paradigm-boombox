@@ -34,6 +34,11 @@ export function useTuner(startGenre: Genre = "smooth") {
       setGenreState(next);
       setNeedle(homeStation(dialFor(next)).mhz);
     },
+    pick(station: DialStation) {
+      setGenreState(station.genre);
+      setNeedle(station.mhz);
+      setPlaying(true);
+    },
     tune: setNeedle,
     settle: (mhz: number) => setNeedle(snapNeedle(dial, mhz)),
     step: (direction: 1 | -1) => setNeedle(stepStation(dial, needle, direction).mhz),

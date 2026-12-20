@@ -68,3 +68,10 @@ body {
 @utility beat-lift {
   translate: 0 calc(var(--beat, 0) * -4px);
 }
+
+/* The stations list opens as a centred box on desktop and a bottom sheet on touch phones. */
+@custom-variant as-dialog (&[data-presentation="dialog"]);
+
+@utility max-h-dvh-85 {
+  max-height: 85dvh;
+}

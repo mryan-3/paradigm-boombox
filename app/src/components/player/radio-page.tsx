@@ -25,7 +25,7 @@ export function RadioPage() {
 
   return (
     <main ref={pageRef} className="mx-auto flex h-dvh min-h-140 w-full max-w-360 flex-col items-center gap-3 px-4 py-3 md:h-auto md:min-h-0 md:flex-1 md:gap-5 md:px-10 md:py-6">
-      <PageHeader soundOn={tuner.soundOn} onSoundOnChange={tuner.setSoundOn} />
+      <PageHeader soundOn={tuner.soundOn} onSoundOnChange={tuner.setSoundOn} currentId={station?.id ?? null} onPick={tuner.pick} />
 
       <div className="grid min-h-0 w-full flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)_auto] items-center gap-3 md:flex-none md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,17rem)] md:grid-rows-1 md:gap-x-4">
         <div className="col-span-2 flex min-h-0 flex-col items-center gap-2 self-stretch md:col-span-1 md:col-start-2 md:row-start-1 md:gap-3 md:self-auto">
