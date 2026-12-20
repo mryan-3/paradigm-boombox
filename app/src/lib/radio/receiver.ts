@@ -1,4 +1,5 @@
 import { createBeatDetector, type Pulse } from "./beat";
+import { apiUrl } from "./api-url";
 import { createStatic } from "./static-noise";
 
 export type ReceiverStatus = "idle" | "tuning" | "playing" | "off-air";
@@ -66,7 +67,7 @@ export function createReceiver(onStatus: (status: ReceiverStatus) => void) {
   function load(id: string) {
     loaded = id;
     setStatus("tuning");
-    audio.src = `/api/stream?id=${encodeURIComponent(id)}&t=${Date.now()}`;
+    audio.src = apiUrl(`/api/stream?id=${encodeURIComponent(id)}&t=${Date.now()}`);
     audio.play().catch(() => loaded === id && setStatus("off-air"));
   }
 

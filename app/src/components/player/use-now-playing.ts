@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { apiUrl } from "@/lib/radio/api-url";
 import type { Song } from "@/lib/radio/song-title";
 
 const EVERY_MS = 20_000;
@@ -13,7 +14,7 @@ export function useNowPlaying(stationId: string | null, on: boolean) {
     if (!stationId || !on) return;
     const controller = new AbortController();
     const check = () =>
-      fetch(`/api/now-playing?id=${encodeURIComponent(stationId)}`, { signal: controller.signal })
+      fetch(apiUrl(`/api/now-playing?id=${encodeURIComponent(stationId)}`), { signal: controller.signal })
         .then((response) => (response.ok ? response.json() : { song: null }))
         .then((body: { song: Song | null }) => setResult({ stationId, song: body.song }))
         .catch(() => undefined);
